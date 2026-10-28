@@ -61,23 +61,23 @@ export function Modal({
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "m-auto max-h-[92dvh] w-[calc(100%-1.25rem)] overflow-hidden rounded-2xl border border-gold-500/30 bg-cream-50 p-0 text-brown-900 shadow-2xl backdrop:bg-maroon-950/65",
+        "m-auto max-h-[92dvh] w-[calc(100%-1.25rem)] overflow-hidden rounded-[10px] border border-maroon-900/20 bg-cream-50 p-0 text-brown-900 shadow-[var(--shadow-float)] backdrop:bg-maroon-950/65",
         sizes[size],
       )}
     >
       <div className="flex max-h-[92dvh] flex-col">
-        <div className="flex items-start justify-between gap-4 border-b border-cream-200 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-maroon-900/10 px-5 py-4">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-display text-xl font-semibold tracking-tight text-maroon-900"
+              className="font-display text-[1.35rem] font-medium text-maroon-900"
             >
               {title}
             </h2>
             {description ? (
               <p
                 id={descriptionId}
-                className="mt-1 text-xs leading-relaxed text-brown-700/70"
+                className="mt-1 text-[0.9rem] leading-relaxed text-brown-700/75"
               >
                 {description}
               </p>
@@ -94,7 +94,7 @@ export function Modal({
         </div>
         <div className="scroll-fade overflow-y-auto px-5 py-4">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-cream-200 bg-cream-100/60 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-maroon-900/10 bg-cream-100/60 px-5 py-3.5">
             {footer}
           </div>
         ) : null}

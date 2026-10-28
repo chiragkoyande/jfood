@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Building2,
   CalendarDays,
-  CheckCircle2,
   KeyRound,
   Lock,
   Mail,
@@ -13,7 +12,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { getSettings, getTeamMembers } from "@/lib/data";
+import { getFestivalCutoffs, getSettings, getTeamMembers } from "@/lib/data";
 import { requireProfile } from "@/lib/auth/server";
 import { formatDate } from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
@@ -23,6 +22,7 @@ import { Badge, RoleBadge } from "@/components/ui/badge";
 import { BusinessSettingsForm } from "@/components/settings/business-settings-form";
 import { AddTeamMemberDialog } from "@/components/settings/add-team-member-dialog";
 import { TeamMemberRoleSelect } from "@/components/settings/team-member-role-select";
+import { FestivalCutoffManager } from "@/components/settings/festival-cutoff-manager";
 import { displayPhone, getInitials } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -35,7 +35,10 @@ export default async function SettingsPage() {
   const user = await requireProfile();
   const isAdmin = user.profile.role === "admin";
   const { settings, logoUrl, error } = await getSettings();
-  const team = isAdmin ? await getTeamMembers() : [];
+  const [team, cutoffs] = await Promise.all([
+    isAdmin ? getTeamMembers() : Promise.resolve([]),
+    getFestivalCutoffs(),
+  ]);
 
   return (
     <div className="space-y-5">
@@ -60,7 +63,7 @@ export default async function SettingsPage() {
       />
 
       {error ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
           Business settings could not be loaded from the database, so the
           defaults are shown. Apply the database migration or check the
           connection.
@@ -68,7 +71,7 @@ export default async function SettingsPage() {
       ) : null}
 
       {!isAdmin ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs leading-relaxed text-brown-700">
+        <div className="flex items-start gap-2.5 rounded-lg border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs leading-relaxed text-brown-700">
           <Lock className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
           <p>
             You are signed in as staff. Business details, branding and team
@@ -84,8 +87,8 @@ export default async function SettingsPage() {
           icon={<Building2 className="size-4" />}
           action={
             isAdmin ? (
-              <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">
-                <CheckCircle2 className="size-3" /> Editable
+              <Badge className="border-gold-600/50 text-gold-800">
+                Editable
               </Badge>
             ) : null
           }
@@ -108,7 +111,7 @@ export default async function SettingsPage() {
                   <p className="font-display text-xl font-semibold text-maroon-900">
                     {settings.business_name}
                   </p>
-                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold-700">
+                  <p className="text-[0.88rem] font-semibold text-gold-700">
                     {settings.tagline}
                   </p>
                 </div>
@@ -149,6 +152,22 @@ export default async function SettingsPage() {
         </CardBody>
       </Card>
 
+      <Card>
+        <CardHeader
+          title="Festival cut-offs"
+          description="Order-by dates for Diwali, Ganpati and other batches. Shown on the kitchen board and the public request form."
+          icon={<CalendarDays className="size-4" />}
+          action={
+            isAdmin ? (
+              <Badge className="border-gold-600/50 text-gold-800">Admin</Badge>
+            ) : null
+          }
+        />
+        <CardBody>
+          <FestivalCutoffManager cutoffs={cutoffs} canManage={isAdmin} />
+        </CardBody>
+      </Card>
+
       {isAdmin ? (
         <>
           <Card className="overflow-hidden">
@@ -159,7 +178,7 @@ export default async function SettingsPage() {
               action={<AddTeamMemberDialog />}
             />
 
-            <div className="mx-4 mb-3 mt-4 flex items-start gap-2.5 rounded-xl border border-gold-500/25 bg-gold-50/70 px-3.5 py-3 text-xs leading-relaxed text-brown-700 sm:mx-5">
+            <div className="mx-4 mb-3 mt-4 flex items-start gap-2.5 rounded-lg border border-gold-500/25 bg-gold-50/70 px-3.5 py-3 text-xs leading-relaxed text-brown-700 sm:mx-5">
               <KeyRound className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
               <p>
                 New members are created in Neon Auth and added to the staff
@@ -185,14 +204,14 @@ export default async function SettingsPage() {
                     <tr key={member.id}>
                       <td>
                         <div className="flex items-center gap-2.5">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold-500/20 bg-cream-100 text-[0.68rem] font-bold text-maroon-800">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold-500/20 bg-cream-100 text-[0.88rem] font-bold text-maroon-800">
                             {getInitials(member.full_name)}
                           </span>
                           <div className="min-w-0">
                             <p className="font-semibold text-maroon-900">
                               {member.full_name}
                             </p>
-                            <p className="text-[0.64rem] text-brown-700/45">
+                            <p className="text-[0.78rem] text-brown-700/45">
                               {member.user_id === user.id
                                 ? "Signed in now"
                                 : "Staff account"}
@@ -203,7 +222,7 @@ export default async function SettingsPage() {
                       <td>
                         <RoleBadge role={member.role} />
                       </td>
-                      <td className="text-[0.74rem] text-brown-700/65">
+                      <td className="text-[0.9rem] text-brown-700/65">
                         {formatDate(member.created_at)}
                       </td>
                       <td>
@@ -233,14 +252,14 @@ export default async function SettingsPage() {
                       <p className="truncate text-sm font-semibold text-maroon-900">
                         {member.full_name}
                       </p>
-                      <p className="mt-0.5 text-[0.66rem] text-brown-700/50">
+                      <p className="mt-0.5 text-[0.8rem] text-brown-700/50">
                         Joined {formatDate(member.created_at)}
                       </p>
                     </div>
                     <RoleBadge role={member.role} />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-cream-200 bg-cream-50/70 px-3 py-2">
-                    <span className="text-[0.66rem] font-semibold text-brown-700/55">
+                    <span className="text-[0.8rem] font-semibold text-brown-700/55">
                       Change role
                     </span>
                     <TeamMemberRoleSelect
@@ -255,7 +274,7 @@ export default async function SettingsPage() {
             </div>
 
             <CardBody className="border-t border-cream-200/80 bg-cream-100/40 py-3">
-              <p className="text-[0.66rem] leading-relaxed text-brown-700/55">
+              <p className="text-[0.8rem] leading-relaxed text-brown-700/55">
                 At least one admin must remain. You cannot remove your own admin
                 access. Roles are synchronised between Neon Auth and the staff
                 allowlist.
@@ -269,7 +288,7 @@ export default async function SettingsPage() {
               description="How this workspace keeps business data private."
               icon={<ShieldCheck className="size-4" />}
             />
-            <CardBody className="grid gap-3 sm:grid-cols-3">
+            <CardBody className="grid gap-x-6 gap-y-5 sm:grid-cols-3">
               <SecurityPoint
                 icon={<Lock className="size-4" />}
                 title="Server-side authorization"
@@ -278,7 +297,7 @@ export default async function SettingsPage() {
               <SecurityPoint
                 icon={<Users className="size-4" />}
                 title="No customer signups"
-                text="Customers are business records, not users. There is no public order form, cart or customer login."
+                text="Customers are business records, not users. The public request form creates an inbox item for staff review — it never creates an account, cart or live order."
               />
               <SecurityPoint
                 icon={<CalendarDays className="size-4" />}
@@ -306,14 +325,14 @@ function ReadOnlyRow({
 }) {
   return (
     <div
-      className={`flex items-start gap-2.5 rounded-xl border border-cream-200 bg-cream-50/70 px-3.5 py-3 ${className ?? ""}`}
+      className={`flex items-start gap-2.5 rounded-lg border border-cream-200 bg-cream-50/70 px-3.5 py-3 ${className ?? ""}`}
     >
       <span className="mt-0.5 text-gold-700">{icon}</span>
       <div className="min-w-0">
-        <dt className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/45">
+        <dt className="text-[0.78rem] font-medium text-brown-700/45">
           {label}
         </dt>
-        <dd className="mt-0.5 whitespace-pre-line text-[0.74rem] leading-relaxed text-brown-800">
+        <dd className="mt-0.5 whitespace-pre-line text-[0.9rem] leading-relaxed text-brown-800">
           {value}
         </dd>
       </div>
@@ -331,12 +350,12 @@ function SecurityPoint({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-cream-200 bg-white/60 p-3.5">
-      <span className="flex size-8 items-center justify-center rounded-lg bg-gold-500/15 text-gold-700">
-        {icon}
-      </span>
-      <p className="mt-2 text-sm font-semibold text-maroon-900">{title}</p>
-      <p className="mt-1 text-[0.68rem] leading-relaxed text-brown-700/60">
+    <div className="border-t border-maroon-900/15 pt-3">
+      <p className="flex items-center gap-2 text-[0.95rem] font-medium text-maroon-900">
+        <span className="text-gold-700">{icon}</span>
+        {title}
+      </p>
+      <p className="mt-1.5 text-[0.88rem] leading-relaxed text-brown-700/60">
         {text}
       </p>
     </div>

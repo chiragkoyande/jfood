@@ -18,86 +18,87 @@ export function StatCard({
 }) {
   const tones = {
     default: {
-      card: "bg-white/80",
-      icon: "bg-cream-200 text-brown-700",
+      card: "bg-cream-50",
+      label: "text-brown-700",
       value: "text-maroon-900",
+      sub: "text-brown-700/60",
+      rule: "bg-maroon-900/15",
     },
     maroon: {
-      card: "bg-maroon-900 text-cream-50 border-maroon-800",
-      icon: "bg-white/10 text-gold-300 border border-white/10",
-      value: "text-gold-100",
+      card: "bg-maroon-900 border-maroon-900",
+      label: "text-gold-200/85",
+      value: "text-cream-50",
+      sub: "text-cream-200/60",
+      rule: "bg-gold-500/60",
     },
     gold: {
-      card: "bg-gradient-to-br from-gold-100/90 to-cream-50 border-gold-400/40",
-      icon: "bg-gold-500/15 text-gold-700 border border-gold-500/20",
+      card: "bg-gold-50",
+      label: "text-brown-700",
       value: "text-maroon-900",
+      sub: "text-brown-700/60",
+      rule: "bg-gold-500/70",
     },
     green: {
-      card: "bg-emerald-50/80 border-emerald-200/70",
-      icon: "bg-emerald-100 text-emerald-700",
-      value: "text-emerald-900",
+      card: "bg-cream-50",
+      label: "text-brown-700",
+      value: "text-leaf-600",
+      sub: "text-brown-700/60",
+      rule: "bg-leaf-500/50",
     },
     red: {
-      card: "bg-red-50/70 border-red-200/70",
-      icon: "bg-red-100 text-red-700",
+      card: "bg-cream-50",
+      label: "text-brown-700",
       value: "text-red-900",
+      sub: "text-brown-700/60",
+      rule: "bg-red-700/45",
     },
     orange: {
-      card: "bg-orange-50/80 border-orange-200/70",
-      icon: "bg-orange-100 text-orange-700",
+      card: "bg-cream-50",
+      label: "text-brown-700",
       value: "text-orange-900",
+      sub: "text-brown-700/60",
+      rule: "bg-orange-700/45",
     },
   }[tone];
 
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border p-4 shadow-[var(--shadow-card)] transition-transform duration-200 hover:-translate-y-0.5 sm:p-5",
-        "border-gold-500/20",
+        "relative overflow-hidden rounded-[10px] border border-maroon-900/14 px-4 py-3.5",
         tones.card,
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p
-            className={cn(
-              "text-[0.68rem] font-bold uppercase tracking-[0.09em]",
-              tone === "maroon" ? "text-gold-200/80" : "text-brown-700/70",
-            )}
-          >
-            {label}
-          </p>
-          <p
-            className={cn(
-              "mt-2.5 font-display text-[1.65rem] font-semibold leading-none tracking-tight number-tabular sm:text-[1.85rem]",
-              tones.value,
-            )}
-          >
-            {value}
-          </p>
-          {sub ? (
-            <p
-              className={cn(
-                "mt-2 text-[0.7rem] leading-snug",
-                tone === "maroon" ? "text-cream-200/65" : "text-brown-700/60",
-              )}
-            >
-              {sub}
-            </p>
-          ) : null}
-        </div>
-        {Icon ? (
-          <span
-            className={cn(
-              "flex size-10 shrink-0 items-center justify-center rounded-xl",
-              tones.icon,
-            )}
-          >
-            <Icon className="size-5" strokeWidth={1.8} aria-hidden="true" />
-          </span>
-        ) : null}
-      </div>
+      <span
+        aria-hidden="true"
+        className={cn("absolute inset-x-0 top-0 h-px", tones.rule)}
+      />
+      <p className={cn("text-[0.8rem] font-semibold leading-snug", tones.label)}>
+        {label}
+      </p>
+      <p
+        className={cn(
+          "mt-1.5 font-mono text-[1.5rem] font-medium leading-none tracking-[-0.03em] sm:text-[1.65rem]",
+          tones.value,
+        )}
+      >
+        {value}
+      </p>
+      {sub ? (
+        <p className={cn("mt-1.5 text-[0.92rem] leading-snug", tones.sub)}>
+          {sub}
+        </p>
+      ) : null}
+      {Icon ? (
+        <Icon
+          className={cn(
+            "absolute right-3 top-3 size-3.5 opacity-25",
+            tone === "maroon" ? "text-gold-200" : "text-brown-700",
+          )}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
+      ) : null}
     </div>
   );
 }

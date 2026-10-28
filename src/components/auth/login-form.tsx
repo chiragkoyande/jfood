@@ -44,7 +44,7 @@ export function LoginForm({
       <div>
         <label
           htmlFor="email"
-          className="mb-1.5 block text-[0.7rem] font-bold uppercase tracking-[0.09em] text-brown-700"
+          className="mb-1.5 block text-[0.88rem] font-semibold text-brown-700"
         >
           Email address
         </label>
@@ -72,7 +72,7 @@ export function LoginForm({
       <div>
         <label
           htmlFor="password"
-          className="mb-1.5 block text-[0.7rem] font-bold uppercase tracking-[0.09em] text-brown-700"
+          className="mb-1.5 block text-[0.88rem] font-semibold text-brown-700"
         >
           Password
         </label>
@@ -118,7 +118,7 @@ export function LoginForm({
         Sign in to workspace
       </Button>
 
-      <p className="text-center text-[0.66rem] leading-relaxed text-brown-700/45">
+      <p className="text-center text-[0.8rem] leading-relaxed text-brown-700/45">
         Forgot your password? Ask the owner to reset it in Neon Auth → Users.
       </p>
     </form>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ChefHat, LockKeyhole, ShieldCheck, Sparkles } from "lucide-react";
-import { BRAND } from "@/lib/constants";
+import { ChefHat, ShieldCheck } from "lucide-react";
+import { BRAND, BRAND_MR } from "@/lib/constants";
 import { first } from "@/lib/dates";
 import { getAuthContext } from "@/lib/auth/server";
 import { hasAuthEnv } from "@/lib/auth/env";
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const PRODUCT_SHOTS = [
-  { src: "/products/chakli.webp", alt: "Chakli" },
-  { src: "/products/besan-laddu.webp", alt: "Besan Laddu" },
-  { src: "/products/karanji.webp", alt: "Karanji" },
+  { src: "/products/chakli.webp", alt: "Chakli", name: "चकली" },
+  { src: "/products/besan-laddu.webp", alt: "Besan Laddu", name: "बेसन लाडू" },
+  { src: "/products/karanji.webp", alt: "Karanji", name: "करंजी" },
 ];
 
 export default async function LoginPage({
@@ -42,91 +42,67 @@ export default async function LoginPage({
   return (
     <main className="grid min-h-dvh bg-cream-100 lg:grid-cols-[1.06fr_0.94fr]">
       <section className="relative hidden overflow-hidden bg-maroon-950 px-10 py-10 text-cream-50 lg:flex lg:flex-col xl:px-16 xl:py-14">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(circle_at_30%_10%,rgba(198,140,51,0.2),transparent_28rem),radial-gradient(circle_at_90%_100%,rgba(217,122,43,0.12),transparent_24rem)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-30 [background-image:url('/brand/pattern.svg')] [background-size:190px]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-32 top-16 size-[28rem] rounded-full border border-gold-500/10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-20 top-28 size-80 rounded-full border border-gold-500/10"
-        />
-
         <div className="relative">
           <div className="flex items-center gap-3">
             <Image
               src="/brand/jagruti-mark.svg"
               alt=""
-              width={58}
-              height={58}
+              width={56}
+              height={56}
               priority
-              className="rounded-full ring-1 ring-gold-400/30"
+              className="rounded-full ring-1 ring-gold-400/40"
             />
             <div>
-              <p className="font-display text-xl font-semibold uppercase tracking-[0.13em] text-gold-100">
+              <p className="font-display text-[1.35rem] font-medium leading-none text-gold-100">
                 {BRAND.name}
               </p>
-              <p className="mt-1 text-[0.58rem] font-bold uppercase tracking-[0.2em] text-gold-300/60">
-                {BRAND.tagline}
+              <p className="mt-1.5 text-[0.88rem] text-gold-300/65">
+                {BRAND_MR} · Kattrap, Badlapur
               </p>
             </div>
           </div>
+          <Ornament className="mt-6" color="gold" />
         </div>
 
         <div className="relative my-auto max-w-xl py-12">
-          <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-gold-300/75">
-            <span className="h-px w-8 bg-gold-400/60" />
-            Private staff workspace
+          <p className="flex items-center gap-2.5 font-mono text-[0.78rem] font-medium tracking-[0.02em] text-gold-300/80">
+            <span className="inline-block h-px w-6 bg-gold-400/60" />
+            The order book
           </p>
-          <h1 className="mt-5 font-display text-[2.7rem] font-semibold leading-[1.06] tracking-[-0.02em] text-cream-50 xl:text-[3.35rem]">
+          <h1 className="mt-4 font-display text-[2.9rem] font-medium leading-[1.03] tracking-[-0.025em] text-cream-50 xl:text-[3.6rem]">
             Every Diwali order,
             <span className="block text-gold-200">handled with care.</span>
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-cream-200/65">
-            One calm place for orders, preparation, payments and customer
+          <p className="mt-6 max-w-md text-[0.98rem] leading-relaxed text-cream-200/70">
+            One quiet place for orders, preparation, payments and customer
             history — built for the Jagruti Foods family, not the public.
           </p>
 
-          <div className="mt-8 flex gap-3">
-            {PRODUCT_SHOTS.map((product, index) => (
-              <div
+          <div className="mt-9 flex gap-3">
+            {PRODUCT_SHOTS.map((product) => (
+              <figure
                 key={product.src}
-                className={`relative size-20 overflow-hidden rounded-xl border border-gold-400/25 shadow-lg xl:size-24 ${
-                  index === 1 ? "translate-y-2" : ""
-                }`}
+                className="w-[6.4rem] overflow-hidden rounded-[10px] border border-gold-400/25 xl:w-[7.4rem]"
               >
-                <Image
-                  src={product.src}
-                  alt={product.alt}
-                  fill
-                  sizes="96px"
-                  className="object-cover"
-                  priority={index === 0}
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-maroon-950/25 to-transparent" />
-              </div>
+                <div className="relative aspect-square">
+                  <Image
+                    src={product.src}
+                    alt={product.alt}
+                    fill
+                    sizes="120px"
+                    className="object-cover"
+                    priority={product.alt === "Chakli"}
+                  />
+                </div>
+                <figcaption className="border-t border-gold-400/20 bg-maroon-900/70 px-2 py-1.5 text-center text-[0.8rem] text-gold-100/85">
+                  {product.name}
+                </figcaption>
+              </figure>
             ))}
-            <div className="flex w-24 flex-col justify-center rounded-xl border border-gold-400/20 bg-white/[0.04] px-3 backdrop-blur">
-              <p className="font-display text-lg font-semibold text-gold-200">
-                6
-              </p>
-              <p className="text-[0.6rem] uppercase leading-tight tracking-wider text-cream-200/50">
-                homemade
-                <br />
-                favourites
-              </p>
-            </div>
           </div>
         </div>
 
-        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-[0.68rem] text-cream-200/45">
+        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-[0.8rem] text-cream-200/45">
           <span className="inline-flex items-center gap-2">
             <ShieldCheck className="size-3.5 text-gold-400/70" />
             Secure Neon authentication
@@ -135,34 +111,30 @@ export default async function LoginPage({
             <ChefHat className="size-3.5 text-gold-400/70" />
             Internal business tool
           </span>
-          <span className="ml-auto">{BRAND.mobile}</span>
+          <span className="ml-auto font-mono">{BRAND.mobile}</span>
         </div>
       </section>
 
       <section className="relative flex min-h-dvh flex-col overflow-hidden">
-        <div className="relative bg-maroon-950 px-5 pb-9 pt-7 text-cream-50 lg:hidden">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-25 [background-image:url('/brand/pattern.svg')] [background-size:150px]"
-          />
+        <div className="relative border-b border-gold-400/20 bg-maroon-950 px-5 pb-6 pt-6 text-cream-50 lg:hidden">
           <div className="relative flex items-center gap-3">
             <Image
               src="/brand/jagruti-mark.svg"
               alt=""
-              width={48}
-              height={48}
+              width={46}
+              height={46}
               priority
-              className="rounded-full ring-1 ring-gold-400/30"
+              className="rounded-full ring-1 ring-gold-400/40"
             />
-            <div>
-              <p className="font-display text-lg font-semibold uppercase tracking-[0.12em] text-gold-100">
+            <div className="min-w-0">
+              <p className="font-display text-[1.15rem] font-medium leading-none text-gold-100">
                 {BRAND.name}
               </p>
-              <p className="text-[0.54rem] font-bold uppercase tracking-[0.18em] text-gold-300/60">
-                {BRAND.tagline}
+              <p className="mt-1 text-[0.78rem] text-gold-300/65">
+                {BRAND_MR}
               </p>
             </div>
-            <span className="ml-auto rounded-full border border-gold-400/25 bg-gold-400/10 px-2.5 py-1 text-[0.56rem] font-bold uppercase tracking-wider text-gold-200">
+            <span className="ml-auto rounded-[3px] border border-gold-400/35 px-2 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-gold-200">
               Staff only
             </span>
           </div>
@@ -170,20 +142,14 @@ export default async function LoginPage({
 
         <div className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8 lg:py-14">
           <div className="w-full max-w-[27rem]">
-            <div className="mb-7 hidden lg:block">
-              <span className="flex size-12 items-center justify-center rounded-2xl border border-gold-500/30 bg-gold-50 text-gold-700">
-                <LockKeyhole className="size-5" />
-              </span>
-            </div>
-            <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-gold-700">
-              <Sparkles className="size-3.5" />
+            <p className="font-mono text-[0.75rem] font-medium uppercase tracking-[0.12em] text-gold-700">
               Welcome back
             </p>
-            <h2 className="mt-2 font-display text-[2rem] font-semibold leading-tight tracking-[-0.02em] text-maroon-900">
+            <h2 className="mt-2 font-display text-[2.35rem] font-medium leading-tight text-maroon-900">
               Staff sign in
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-brown-700/70">
-              Sign in with the account created for you by the business owner.
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-brown-700/75">
+              Use the account created for you by the business owner.
             </p>
 
             <Ornament className="my-6" color="gold" />
@@ -198,7 +164,7 @@ export default async function LoginPage({
               configured={configured}
             />
 
-            <p className="mt-7 text-center text-[0.68rem] leading-relaxed text-brown-700/50">
+            <p className="mt-7 text-center text-[0.82rem] leading-relaxed text-brown-700/55">
               Access is restricted to Jagruti Foods staff.
               <br />
               Customer accounts and public ordering are not available.
@@ -206,7 +172,7 @@ export default async function LoginPage({
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 pb-6 text-center text-[0.66rem] text-brown-700/45">
+        <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 pb-6 text-center text-[0.78rem] text-brown-700/45">
           <span>© {new Date().getFullYear()} {BRAND.name}</span>
           <Link
             href={`tel:${BRAND.mobile}`}

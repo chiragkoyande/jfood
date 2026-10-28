@@ -16,7 +16,7 @@ export function Label({
   return (
     <label
       className={cn(
-        "mb-1.5 block text-[0.72rem] font-bold uppercase tracking-[0.08em] text-brown-700",
+        "mb-1.5 block text-[0.9rem] font-semibold text-brown-800",
         className,
       )}
       {...props}
@@ -55,11 +55,11 @@ export function Field({
       </Label>
       {children}
       {error ? (
-        <p className="mt-1.5 text-xs font-medium text-red-700" role="alert">
+        <p className="mt-1.5 text-[0.9rem] font-medium text-red-700" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p className="mt-1.5 text-xs leading-relaxed text-brown-700/65">{hint}</p>
+        <p className="mt-1.5 text-[0.9rem] leading-relaxed text-brown-700/70">{hint}</p>
       ) : null}
     </div>
   );
@@ -101,7 +101,7 @@ export function FormError({ children }: { children: ReactNode }) {
   return (
     <div
       role="alert"
-      className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+      className="rounded-lg border border-red-300 bg-red-50 px-3.5 py-3 text-[0.92rem] font-medium text-red-800"
     >
       {children}
     </div>
@@ -113,7 +113,7 @@ export function FormSuccess({ children }: { children: ReactNode }) {
   return (
     <div
       role="status"
-      className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm font-medium text-emerald-800"
+      className="rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-3 text-[0.92rem] font-medium text-emerald-800"
     >
       {children}
     </div>

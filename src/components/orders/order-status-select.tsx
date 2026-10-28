@@ -53,11 +53,11 @@ export function OrderStatusSelect({
         disabled={pending}
         onChange={(event) => handleChange(event.target.value as OrderStatus)}
         className={cn(
-          "peer w-full cursor-pointer appearance-none rounded-full border font-semibold outline-none transition focus-visible:ring-2 focus-visible:ring-gold-500",
+          "peer w-full cursor-pointer appearance-none rounded-[3px] border bg-cream-50 font-semibold uppercase tracking-[0.05em] outline-none transition focus-visible:ring-2 focus-visible:ring-gold-500",
           meta.className,
           compact
-            ? "min-h-8 py-1 pl-7 pr-7 text-[0.7rem]"
-            : "min-h-10 py-2 pl-8 pr-9 text-xs",
+            ? "min-h-8 py-1 pl-7 pr-7 text-[0.72rem]"
+            : "min-h-10 py-2 pl-8 pr-9 text-[0.75rem]",
         )}
       >
         {ORDER_STATUSES.map((value) => (

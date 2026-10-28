@@ -46,7 +46,7 @@ export default async function ReportsPage({
   const activeRows = report.filter((row) => row.total_kg > 0 || row.order_count > 0);
   const averageOrderValue =
     metrics.total_orders > 0
-      ? metrics.total_order_value / metrics.total_orders
+      ? Math.round(metrics.total_order_value / metrics.total_orders)
       : 0;
   const collectedShare =
     metrics.total_order_value > 0
@@ -88,11 +88,11 @@ export default async function ReportsPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <DateRangeFilter defaultKey="month" />
-          <span className="rounded-full border border-gold-500/25 bg-white/60 px-2.5 py-1 text-[0.66rem] font-medium text-brown-700/60">
+          <span className="border-l border-gold-500/50 pl-2.5 text-[0.8rem] font-medium text-brown-700/60">
             {range.label}
           </span>
         </div>
-        <p className="text-[0.68rem] text-brown-700/50">
+        <p className="text-[0.88rem] text-brown-700/50">
           {formatDate(range.from) === "—" ? "All records" : `${formatDate(range.from)} – ${formatDate(range.to)}`}
           {" · "}
           Cancelled orders excluded from sales
@@ -154,15 +154,15 @@ export default async function ReportsPage({
           <CardBody className="space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/55">
+                <p className="text-[0.78rem] font-semibold text-brown-700/55">
                   Collection progress
                 </p>
-                <p className="mt-0.5 text-[0.68rem] text-brown-700/45">
+                <p className="mt-0.5 text-[0.88rem] text-brown-700/45">
                   {formatINR(metrics.total_paid)} collected of{" "}
                   {formatINR(metrics.total_order_value)}
                 </p>
               </div>
-              <p className="font-display text-xl font-semibold tabular-nums text-maroon-900">
+              <p className="font-mono text-xl font-semibold tabular-nums text-maroon-900">
                 {collectedShare}%
               </p>
             </div>
@@ -175,11 +175,11 @@ export default async function ReportsPage({
               aria-label="Share of sales value collected"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-gold-500 to-emerald-600 transition-all"
+                className="h-full bg-leaf-500 transition-all"
                 style={{ width: `${collectedShare}%` }}
               />
             </div>
-            <p className="text-[0.66rem] leading-relaxed text-brown-700/45">
+            <p className="text-[0.8rem] leading-relaxed text-brown-700/45">
               Payment status is derived from the amount received against each
               order. Cancelled orders are not included in these totals.
             </p>
@@ -188,7 +188,7 @@ export default async function ReportsPage({
 
         <Card>
           <CardBody>
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/55">
+            <p className="text-[0.78rem] font-semibold text-brown-700/55">
               Best-selling item
             </p>
             {topProduct ? (
@@ -196,7 +196,7 @@ export default async function ReportsPage({
                 <p className="mt-2 font-display text-xl font-semibold text-maroon-900">
                   {topProduct.product_name}
                 </p>
-                <p className="mt-1 text-[0.74rem] text-brown-700/60">
+                <p className="mt-1 text-[0.9rem] text-brown-700/60">
                   {formatINR(topProduct.total_sales)} from{" "}
                   {formatKg(topProduct.total_kg)} across {topProduct.order_count}{" "}
                   {topProduct.order_count === 1 ? "order" : "orders"}
@@ -221,7 +221,7 @@ export default async function ReportsPage({
                       }}
                     />
                   </span>
-                  <span className="text-[0.64rem] font-semibold text-brown-700/60">
+                  <span className="text-[0.78rem] font-semibold text-brown-700/60">
                     {metrics.total_order_value > 0
                       ? Math.round(
                           (topProduct.total_sales /
@@ -251,7 +251,7 @@ export default async function ReportsPage({
             <div className="flex items-center gap-2">
               <Link
                 href="/products"
-                className="text-[0.7rem] font-semibold text-maroon-700 hover:underline"
+                className="text-[0.88rem] font-semibold text-maroon-700 hover:underline"
               >
                 Products
               </Link>
@@ -268,7 +268,7 @@ export default async function ReportsPage({
         <ProductReportTable rows={report} showConfirmed showImage />
       </Card>
 
-      <div className="grid gap-3 rounded-2xl border border-gold-500/20 bg-white/60 px-4 py-4 text-[0.7rem] leading-relaxed text-brown-700/60 sm:grid-cols-2">
+      <div className="grid gap-3 rounded-[10px] border border-gold-500/20 bg-white/60 px-4 py-4 text-[0.88rem] leading-relaxed text-brown-700/60 sm:grid-cols-2">
         <p className="flex items-start gap-2">
           <BarChart3 className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
           Sales and kilograms exclude cancelled orders. Cancelled quantities are
@@ -276,14 +276,16 @@ export default async function ReportsPage({
         </p>
         <p className="flex items-start gap-2">
           <ArrowRight className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
-          Date ranges use the order date, not the delivery date. Open{" "}
-          <Link
-            href={`/orders?${rangeQuery}`}
-            className="font-semibold text-maroon-700 underline decoration-gold-400 underline-offset-2"
-          >
-            the order ledger
-          </Link>{" "}
-          for the matching orders.
+          <span>
+            Date ranges use the order date, not the delivery date. Open{" "}
+            <Link
+              href={`/orders?${rangeQuery}`}
+              className="font-semibold text-maroon-700 underline decoration-gold-400 underline-offset-2"
+            >
+              the order ledger
+            </Link>{" "}
+            for the matching orders.
+          </span>
         </p>
       </div>
     </div>

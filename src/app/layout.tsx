@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Mukta } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
+  variable: "--font-mukta",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "700"],
 });
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-fraunces",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
+  display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -40,14 +47,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#3d0910",
+  themeColor: "#3a1117",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${playfair.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${mukta.variable} ${fraunces.variable} ${plexMono.variable}`}
+    >
       <body className="antialiased">
         {children}
         <Toaster
@@ -56,9 +66,9 @@ export default function RootLayout({
           closeButton
           toastOptions={{
             style: {
-              borderRadius: "0.85rem",
-              border: "1px solid rgba(198, 140, 51, 0.28)",
-              fontFamily: "var(--font-manrope), sans-serif",
+              borderRadius: "8px",
+              border: "1px solid rgba(107, 24, 34, 0.18)",
+              fontFamily: "var(--font-mukta), sans-serif",
             },
           }}
         />

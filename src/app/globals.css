@@ -1,57 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-maroon-50: #fbf1f0;
-  --color-maroon-100: #f5dedc;
-  --color-maroon-200: #e9bab8;
-  --color-maroon-300: #d98c8a;
-  --color-maroon-400: #c25c5c;
-  --color-maroon-500: #a53a3e;
-  --color-maroon-600: #87262e;
-  --color-maroon-700: #6b1822;
-  --color-maroon-800: #510f18;
-  --color-maroon-900: #3d0910;
-  --color-maroon-950: #28050a;
+  --color-maroon-50: #fbf3ef;
+  --color-maroon-100: #f4e1da;
+  --color-maroon-200: #e6c2b6;
+  --color-maroon-300: #d19a89;
+  --color-maroon-400: #b86e5e;
+  --color-maroon-500: #9c4b42;
+  --color-maroon-600: #7f3330;
+  --color-maroon-700: #651f24;
+  --color-maroon-800: #4c141b;
+  --color-maroon-900: #3a1117;
+  --color-maroon-950: #25080d;
 
-  --color-gold-50: #fdf9ee;
-  --color-gold-100: #f9edce;
-  --color-gold-200: #f1d99a;
-  --color-gold-300: #e7c16a;
-  --color-gold-400: #d9a94b;
-  --color-gold-500: #c68c33;
-  --color-gold-600: #aa6e28;
-  --color-gold-700: #8b5324;
-  --color-gold-800: #734323;
-  --color-gold-900: #603821;
+  --color-gold-50: #fbf6e8;
+  --color-gold-100: #f4e8c8;
+  --color-gold-200: #e9d49c;
+  --color-gold-300: #d9b96a;
+  --color-gold-400: #c39a45;
+  --color-gold-500: #a97c2f;
+  --color-gold-600: #8c6324;
+  --color-gold-700: #704c1f;
+  --color-gold-800: #5b3d1e;
+  --color-gold-900: #4b331b;
 
-  --color-cream-50: #fdfaf4;
-  --color-cream-100: #faf3e5;
-  --color-cream-200: #f4e8d2;
-  --color-cream-300: #ecd7b4;
-  --color-cream-400: #dfc092;
+  --color-cream-50: #fcf7ec;
+  --color-cream-100: #f7f0e2;
+  --color-cream-200: #ece0ca;
+  --color-cream-300: #ddcbaa;
+  --color-cream-400: #c9b083;
 
-  --color-brown-700: #5c4033;
-  --color-brown-800: #432e24;
-  --color-brown-900: #2c1c15;
+  --color-brown-700: #6b5142;
+  --color-brown-800: #4a3528;
+  --color-brown-900: #2d1e17;
 
-  --color-leaf-500: #4d7a4a;
-  --color-leaf-600: #3d633c;
+  --color-leaf-500: #4f6b45;
+  --color-leaf-600: #3f5637;
 
-  --shadow-warm: 0 20px 50px -24px rgba(61, 9, 16, 0.25);
-  --shadow-card: 0 2px 4px rgba(61, 9, 16, 0.03), 0 14px 36px -22px rgba(61, 9, 16, 0.22);
-  --shadow-gold: 0 0 0 1px rgba(198, 140, 51, 0.18), 0 14px 34px -20px rgba(198, 140, 51, 0.4);
+  --shadow-warm: 0 18px 44px -28px rgba(37, 8, 13, 0.35);
+  --shadow-card: none;
+  --shadow-float: 0 16px 40px -20px rgba(37, 8, 13, 0.3);
 
-  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -66,18 +67,20 @@
 
 @layer base {
   * {
-    border-color: var(--color-cream-200);
+    border-color: rgba(58, 17, 23, 0.12);
   }
 
   html {
     -webkit-tap-highlight-color: transparent;
+    font-optical-sizing: auto;
   }
 
   body {
     background-color: var(--color-cream-100);
     color: var(--color-brown-900);
     font-family: var(--font-sans), sans-serif;
-    font-feature-settings: "ss01", "cv11";
+    font-size: 15px;
+    line-height: 1.6;
     min-width: 320px;
     text-rendering: optimizeLegibility;
   }
@@ -89,6 +92,8 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display), serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -109,103 +114,101 @@
 @layer components {
   .app-background {
     background-color: var(--color-cream-100);
-    background-image:
-      radial-gradient(circle at 15% -6rem, rgba(198, 140, 51, 0.14), transparent 34rem),
-      radial-gradient(circle at 95% 4rem, rgba(107, 24, 34, 0.06), transparent 28rem),
-      url("/brand/pattern.svg");
-    /* A fixed background repaints the whole viewport on every mobile scroll
-       frame. Keep the texture scrolling with the page instead. */
+    /* Plain warm paper with a faint laid finish. No fixed pattern layer,
+       no radial glows: the texture must not turn into background noise. */
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(58, 17, 23, 0.014) 0,
+      rgba(58, 17, 23, 0.014) 1px,
+      transparent 1px,
+      transparent 5px
+    );
     background-attachment: scroll;
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: auto, auto, 160px 160px;
   }
 
   .paper-panel {
-    background: rgba(255, 253, 248, 0.92);
-    border: 1px solid rgba(198, 140, 51, 0.22);
-    box-shadow: var(--shadow-card);
+    background: #fdf8ee;
+    border: 1px solid rgba(58, 17, 23, 0.14);
+    border-radius: 10px;
+    box-shadow: none;
   }
 
   .gold-rule {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(198, 140, 51, 0.7), transparent);
+    background: rgba(169, 124, 47, 0.45);
   }
 
   .brand-ornament::before,
   .brand-ornament::after {
     content: "";
     display: block;
-    width: 2.5rem;
+    width: 2.25rem;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-gold-500));
-  }
-
-  .brand-ornament::after {
-    background: linear-gradient(90deg, var(--color-gold-500), transparent);
+    background: rgba(169, 124, 47, 0.55);
   }
 
   .input-base {
     width: 100%;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(198, 140, 51, 0.35);
-    background: rgba(255, 253, 248, 0.92);
-    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(58, 17, 23, 0.2);
+    background: #fdfaf3;
+    padding: 0.65rem 0.85rem;
     color: var(--color-brown-900);
-    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    font-size: 15px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
     min-height: 2.75rem;
   }
 
   .input-base::placeholder {
-    color: rgba(92, 64, 51, 0.48);
+    color: rgba(74, 53, 40, 0.42);
   }
 
   .input-base:hover {
-    border-color: rgba(198, 140, 51, 0.55);
+    border-color: rgba(58, 17, 23, 0.34);
   }
 
   .input-base:focus {
     outline: none;
     border-color: var(--color-gold-500);
-    box-shadow: 0 0 0 3px rgba(198, 140, 51, 0.17);
+    box-shadow: 0 0 0 3px rgba(169, 124, 47, 0.14);
     background: #fffdf8;
   }
 
   .input-base[aria-invalid="true"] {
-    border-color: #c25c5c;
+    border-color: #b04a42;
     background: #fffafa;
   }
 
   .table-shell {
     overflow: hidden;
-    border: 1px solid rgba(198, 140, 51, 0.22);
-    border-radius: 1rem;
-    background: rgba(255, 253, 248, 0.9);
-    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(58, 17, 23, 0.14);
+    border-radius: 10px;
+    background: #fdf8ee;
   }
 
   .data-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
   }
 
   .data-table thead th {
-    background: rgba(250, 243, 229, 0.8);
+    background: #f4ead6;
     color: var(--color-brown-700);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    text-transform: none;
     text-align: left;
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--color-cream-200);
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(58, 17, 23, 0.14);
     white-space: nowrap;
   }
 
   .data-table tbody td {
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid rgba(244, 232, 210, 0.8);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid rgba(58, 17, 23, 0.09);
     vertical-align: middle;
   }
 
@@ -214,19 +217,20 @@
   }
 
   .data-table tbody tr {
-    transition: background 150ms ease;
+    transition: background 140ms ease;
   }
 
   .data-table tbody tr:hover {
-    background: rgba(250, 243, 229, 0.45);
+    background: rgba(244, 232, 200, 0.4);
   }
 
   .scroll-fade {
     scrollbar-width: thin;
-    scrollbar-color: rgba(198, 140, 51, 0.4) transparent;
+    scrollbar-color: rgba(169, 124, 47, 0.45) transparent;
   }
 
   .number-tabular {
+    font-family: var(--font-mono), monospace;
     font-variant-numeric: tabular-nums;
   }
 

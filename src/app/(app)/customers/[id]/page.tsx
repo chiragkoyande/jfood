@@ -12,6 +12,7 @@ import {
   Phone,
   Plus,
   ReceiptText,
+  Repeat2,
   Scale,
   UserRound,
   Wallet,
@@ -63,6 +64,7 @@ export default async function CustomerDetailPage({
     ["pending", "confirmed", "preparing", "ready"].includes(order.status),
   );
   const whatsappMessage = `Namaste ${customer.name}, this is Jagruti Foods. Thank you for your orders with us. Do let us know if you would like to place another Faral order.`;
+  const lastOrder = orders.find((order) => order.status !== "cancelled");
 
   return (
     <div className="space-y-5">
@@ -78,12 +80,22 @@ export default async function CustomerDetailPage({
             >
               <ArrowLeft className="size-4" /> All customers
             </Link>
-            <Link
-              href={`/orders/new?customer=${customer.id}`}
-              className={buttonClasses({ variant: "primary", size: "md" })}
-            >
-              <Plus className="size-4" /> New order
-            </Link>
+            {lastOrder ? (
+              <Link
+                href={`/orders/new?repeat=${lastOrder.id}`}
+                className={`${buttonClasses({ variant: "secondary", size: "md" })} hidden md:inline-flex`}
+              >
+                <Repeat2 className="size-4" /> Repeat last order
+              </Link>
+            ) : null}
+            <div className="hidden sm:block">
+              <Link
+                href={`/orders/new?customer=${customer.id}`}
+                className={buttonClasses({ variant: "primary", size: "md" })}
+              >
+                <Plus className="size-4" /> New order
+              </Link>
+            </div>
             <CustomerFormDialog
               customer={{
                 id: customer.id,
@@ -153,7 +165,7 @@ export default async function CustomerDetailPage({
               icon={<ClipboardList className="size-4" />}
               action={
                 activeOrders.length > 0 ? (
-                  <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[0.66rem] font-semibold text-amber-800">
+                  <span className="rounded-[3px] border border-amber-700/45 px-2 py-[0.3rem] text-[0.72rem] font-bold uppercase leading-none tracking-[0.07em] text-amber-900">
                     {activeOrders.length} in progress
                   </span>
                 ) : null
@@ -233,12 +245,12 @@ export default async function CustomerDetailPage({
                       <p className="truncate text-sm font-semibold text-maroon-900">
                         {product.name}
                       </p>
-                      <p className="mt-0.5 text-[0.68rem] text-brown-700/55">
+                      <p className="mt-0.5 text-[0.88rem] text-brown-700/55">
                         {formatKg(product.quantity)} across {product.orders}{" "}
                         {product.orders === 1 ? "order" : "orders"}
                       </p>
                     </div>
-                    <p className="shrink-0 font-display text-base font-semibold tabular-nums text-maroon-900">
+                    <p className="shrink-0 font-mono text-base font-semibold tabular-nums text-maroon-900">
                       {formatINR(product.amount)}
                     </p>
                   </div>
@@ -263,12 +275,12 @@ export default async function CustomerDetailPage({
                   <p className="font-display text-base font-semibold text-maroon-900">
                     {customer.name}
                   </p>
-                  <p className="text-[0.72rem] text-brown-700/60">
+                  <p className="text-[0.9rem] text-brown-700/60">
                     {displayPhone(customer.mobile)}
                   </p>
                   {customer.whatsapp &&
                   customer.whatsapp !== customer.mobile ? (
-                    <p className="mt-0.5 flex items-center gap-1 text-[0.68rem] text-emerald-700">
+                    <p className="mt-0.5 flex items-center gap-1 text-[0.88rem] text-emerald-700">
                       <MessageCircle className="size-3" />
                       {displayPhone(customer.whatsapp)}
                     </p>
@@ -279,7 +291,7 @@ export default async function CustomerDetailPage({
               <div className="grid grid-cols-2 gap-2">
                 <a
                   href={telHref(customer.mobile)}
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-gold-500/25 bg-white/80 px-3 text-xs font-semibold text-brown-700 transition hover:bg-gold-50"
+                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-gold-500/25 bg-white/80 px-3 text-xs font-semibold text-brown-700 transition hover:bg-gold-50"
                 >
                   <Phone className="size-3.5" /> Call
                 </a>
@@ -290,7 +302,7 @@ export default async function CustomerDetailPage({
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-maroon-900/25 px-3 text-[0.88rem] font-medium text-brown-700 transition hover:border-maroon-900/40 hover:bg-cream-50"
                 >
                   <MessageCircle className="size-3.5" /> WhatsApp
                 </a>
@@ -300,10 +312,10 @@ export default async function CustomerDetailPage({
                 <div className="flex items-start gap-2.5 border-t border-cream-200 pt-3">
                   <MapPin className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
                   <div>
-                    <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/45">
+                    <p className="text-[0.78rem] font-medium text-brown-700/45">
                       Delivery address
                     </p>
-                    <p className="mt-0.5 whitespace-pre-line text-[0.74rem] leading-relaxed text-brown-800">
+                    <p className="mt-0.5 whitespace-pre-line text-[0.9rem] leading-relaxed text-brown-800">
                       {customer.address}
                     </p>
                   </div>
@@ -312,16 +324,16 @@ export default async function CustomerDetailPage({
 
               {customer.notes ? (
                 <div className="border-t border-cream-200 pt-3">
-                  <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/45">
+                  <p className="text-[0.78rem] font-medium text-brown-700/45">
                     Notes
                   </p>
-                  <p className="mt-1 whitespace-pre-line rounded-lg bg-cream-100/70 px-3 py-2 text-[0.7rem] leading-relaxed text-brown-700/70">
+                  <p className="mt-1 whitespace-pre-line rounded-lg bg-cream-100/70 px-3 py-2 text-[0.88rem] leading-relaxed text-brown-700/70">
                     {customer.notes}
                   </p>
                 </div>
               ) : null}
 
-              <div className="space-y-2 border-t border-cream-200 pt-3 text-[0.66rem] text-brown-700/50">
+              <div className="space-y-2 border-t border-cream-200 pt-3 text-[0.8rem] text-brown-700/50">
                 <p className="flex items-center justify-between gap-2">
                   <span>Customer since</span>
                   <span className="font-medium text-brown-800">
@@ -383,35 +395,35 @@ function OrderRow({ order }: { order: OrderListItem }) {
       <td>
         <Link
           href={`/orders/${order.id}`}
-          className="font-semibold text-maroon-800 hover:underline"
+          className="whitespace-nowrap font-mono text-[0.82rem] font-medium text-maroon-800 hover:underline"
         >
           {order.order_number}
         </Link>
-        <p className="mt-0.5 text-[0.66rem] text-brown-700/45">
+        <p className="mt-0.5 text-[0.8rem] text-brown-700/45">
           {formatDate(order.order_date)}
         </p>
       </td>
       <td>
         <p
-          className="max-w-[15rem] truncate text-[0.74rem] text-brown-800"
+          className="max-w-[15rem] truncate text-[0.9rem] text-brown-800"
           title={order.product_names}
         >
           {order.product_names || "No items"}
         </p>
-        <p className="mt-0.5 text-[0.64rem] text-brown-700/45">
+        <p className="mt-0.5 text-[0.78rem] text-brown-700/45">
           {order.item_count} {order.item_count === 1 ? "item" : "items"} ·{" "}
           {formatKg(order.total_kg)}
         </p>
       </td>
-      <td className="text-[0.74rem] text-brown-700/70">
+      <td className="text-[0.9rem] text-brown-700/70">
         {formatDate(order.delivery_date)}
       </td>
       <td className="text-right">
-        <p className="font-display text-[0.92rem] font-semibold tabular-nums text-maroon-900">
+        <p className="font-mono text-[0.92rem] font-semibold tabular-nums text-maroon-900">
           {formatINR(order.total)}
         </p>
         {Number(order.remaining_amount) > 0 ? (
-          <p className="mt-0.5 text-[0.62rem] font-medium tabular-nums text-red-700">
+          <p className="mt-0.5 text-[0.78rem] font-medium tabular-nums text-red-700">
             {formatINR(order.remaining_amount)} due
           </p>
         ) : null}
@@ -442,11 +454,11 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
         <div className="min-w-0">
           <Link
             href={`/orders/${order.id}`}
-            className="text-sm font-bold text-maroon-800 hover:underline"
+            className="whitespace-nowrap font-mono text-[0.85rem] font-medium text-maroon-800 hover:underline"
           >
             {order.order_number}
           </Link>
-          <p className="text-[0.66rem] text-brown-700/45">
+          <p className="text-[0.8rem] text-brown-700/45">
             {formatDate(order.order_date)} · {formatKg(order.total_kg)}
           </p>
         </div>
@@ -456,22 +468,22 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
         </div>
       </div>
 
-      <p className="mt-2 line-clamp-2 text-[0.72rem] leading-relaxed text-brown-700/65">
+      <p className="mt-2 line-clamp-2 text-[0.9rem] leading-relaxed text-brown-700/65">
         {order.product_names || "No items"}
       </p>
 
       <div className="mt-3 flex items-end justify-between gap-3">
-        <p className="text-[0.68rem] text-brown-700/50">
+        <p className="text-[0.88rem] text-brown-700/50">
           Delivery {formatDate(order.delivery_date)}
         </p>
-        <p className="font-display text-base font-semibold tabular-nums text-maroon-900">
+        <p className="font-mono text-base font-semibold tabular-nums text-maroon-900">
           {formatINR(order.total)}
         </p>
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2">
         <p
-          className={`text-[0.66rem] font-medium ${
+          className={`text-[0.8rem] font-medium ${
             Number(order.remaining_amount) > 0
               ? "text-red-700"
               : "text-emerald-700"
@@ -483,7 +495,7 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
         </p>
         <Link
           href={`/orders/${order.id}`}
-          className="inline-flex min-h-8 items-center rounded-lg px-2 text-[0.7rem] font-semibold text-maroon-700 hover:bg-cream-100"
+          className="inline-flex min-h-8 items-center rounded-lg px-2 text-[0.88rem] font-semibold text-maroon-700 hover:bg-cream-100"
         >
           Open order <ArrowRight className="size-3" />
         </Link>

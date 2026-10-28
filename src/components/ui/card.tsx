@@ -5,15 +5,7 @@ export function Card({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "paper-panel rounded-2xl",
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <div className={cn("paper-panel", className)} {...props} />;
 }
 
 export function CardHeader({
@@ -21,7 +13,6 @@ export function CardHeader({
   description,
   action,
   className,
-  icon,
 }: {
   title: React.ReactNode;
   description?: React.ReactNode;
@@ -32,26 +23,19 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-start justify-between gap-3 border-b border-cream-200/80 px-4 py-3.5 sm:px-5",
+        "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-maroon-900/10 px-4 py-3 sm:px-5",
         className,
       )}
     >
-      <div className="flex min-w-0 items-start gap-3">
-        {icon ? (
-          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-gold-500/25 bg-gold-50 text-gold-700">
-            {icon}
-          </span>
+      <div className="min-w-0">
+        <h2 className="font-display text-[1.08rem] font-medium leading-tight text-maroon-900">
+          {title}
+        </h2>
+        {description ? (
+          <p className="mt-1 max-w-2xl text-[0.9rem] leading-relaxed text-brown-700/80">
+            {description}
+          </p>
         ) : null}
-        <div className="min-w-0">
-          <h2 className="font-display text-[1.05rem] font-semibold leading-tight text-maroon-900">
-            {title}
-          </h2>
-          {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-brown-700/75">
-              {description}
-            </p>
-          ) : null}
-        </div>
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
@@ -72,7 +56,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 border-t border-cream-200/80 px-4 py-3.5 sm:px-5",
+        "flex flex-wrap items-center justify-between gap-3 border-t border-maroon-900/10 px-4 py-3 sm:px-5",
         className,
       )}
       {...props}

@@ -18,8 +18,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.68rem] font-bold leading-none tracking-wide",
-        "border-cream-300 bg-cream-100 text-brown-800",
+        "inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-[0.3rem] text-[0.72rem] font-bold uppercase leading-none tracking-[0.08em]",
+        "border-maroon-900/25 bg-transparent text-brown-800",
         className,
       )}
     >
@@ -66,8 +66,8 @@ export function RoleBadge({ role }: { role: "admin" | "staff" }) {
     <Badge
       className={
         role === "admin"
-          ? "border-gold-500/40 bg-gold-100 text-gold-800"
-          : "border-cream-300 bg-cream-100 text-brown-700"
+          ? "border-gold-600/50 text-gold-800"
+          : "border-maroon-900/25 text-brown-700"
       }
     >
       {role === "admin" ? "Admin" : "Staff"}

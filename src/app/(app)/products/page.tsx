@@ -8,7 +8,6 @@ import {
   Package,
   Plus,
   ShoppingBasket,
-  Sparkles,
 } from "lucide-react";
 import { getProducts, getReportData } from "@/lib/data";
 import { requireProfile } from "@/lib/auth/server";
@@ -16,10 +15,10 @@ import { PageHeader } from "@/components/ui/page-header";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Badge } from "@/components/ui/badge";
 import { ProductFormDialog } from "@/components/products/product-form-dialog";
 import { ProductActiveToggle } from "@/components/products/product-active-toggle";
-import { formatINR, formatKg, formatPricePerKg } from "@/lib/utils";
+import { productNameMr } from "@/lib/constants";
+import { formatINR, formatKg } from "@/lib/utils";
 import type { ProductReportRow } from "@/types";
 
 export const metadata: Metadata = {
@@ -42,38 +41,36 @@ export default async function ProductsPage() {
   );
   const activeCount = products.filter((product) => product.active).length;
   const inactiveCount = products.length - activeCount;
-  const catalogueValue = products.reduce(
-    (sum, product) => sum + Number(product.price_per_kg),
-    0,
-  );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-7">
       <PageHeader
         eyebrow="Catalogue"
         title="Products & prices"
-        description="Manage the Faral range. Saved orders keep the exact product name and rate they were recorded with, so price changes only apply to new orders."
+        description="The Faral range, its Marathi names and today's rates. Saved orders keep the exact name and rate they were recorded with."
         actions={
           <>
-            <Link
-              href="/reports"
-              className={buttonClasses({ variant: "outline", size: "md" })}
-            >
-              <BarChart3 className="size-4" /> Reports
-            </Link>
-            <Link
-              href="/orders/new"
-              className={buttonClasses({ variant: "secondary", size: "md" })}
-            >
-              <Plus className="size-4" /> New order
-            </Link>
+            <div className="hidden items-center gap-2 sm:flex">
+              <Link
+                href="/reports"
+                className={buttonClasses({ variant: "outline", size: "md" })}
+              >
+                <BarChart3 className="size-4" /> Reports
+              </Link>
+              <Link
+                href="/orders/new"
+                className={buttonClasses({ variant: "secondary", size: "md" })}
+              >
+                <Plus className="size-4" /> New order
+              </Link>
+            </div>
             {isAdmin ? <ProductFormDialog /> : null}
           </>
         }
       />
 
       {!isAdmin ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs leading-relaxed text-brown-700">
+        <div className="flex items-start gap-2.5 border-l-2 border-gold-500 bg-cream-50 px-4 py-3 text-[0.88rem] leading-relaxed text-brown-700">
           <Lock className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
           <p>
             You are signed in as staff. The catalogue is visible here, but only
@@ -83,23 +80,27 @@ export default async function ProductsPage() {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 text-[0.68rem]">
-        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800">
-          {activeCount} active
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-maroon-900/15 pb-2 text-[0.85rem] text-brown-700/65">
+        <span>
+          <span className="font-mono font-medium text-brown-900">
+            {activeCount}
+          </span>{" "}
+          active
         </span>
         {inactiveCount > 0 ? (
-          <span className="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 font-semibold text-stone-600">
-            {inactiveCount} inactive
+          <span>
+            <span className="font-mono font-medium text-brown-900">
+              {inactiveCount}
+            </span>{" "}
+            inactive
           </span>
         ) : null}
-        <span className="rounded-full border border-cream-300 bg-white/60 px-2.5 py-1 font-medium text-brown-700/60">
-          {products.length} in catalogue
+        <span>
+          <span className="font-mono font-medium text-brown-900">
+            {products.length}
+          </span>{" "}
+          in catalogue
         </span>
-        {products.length > 0 ? (
-          <span className="rounded-full border border-gold-500/25 bg-gold-50/60 px-2.5 py-1 font-medium text-brown-700/60">
-            Sum of rates {formatINR(catalogueValue)}
-          </span>
-        ) : null}
       </div>
 
       {products.length === 0 ? (
@@ -120,74 +121,73 @@ export default async function ProductsPage() {
           />
         </Card>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => {
             const productStats = stats.get(product.id);
+            const marathi = productNameMr(product.name);
             return (
               <article
                 key={product.id}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white/85 shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-warm)] ${
-                  product.active
-                    ? "border-gold-500/20"
-                    : "border-stone-200 opacity-80"
+                className={`paper-panel group flex flex-col overflow-hidden ${
+                  product.active ? "" : "opacity-75"
                 }`}
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-cream-100">
+                <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
                   {product.display_image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={product.display_image_url}
                       alt={product.name}
-                      className="size-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      className="size-full object-cover transition duration-500 group-hover:scale-[1.015]"
                       loading="lazy"
                       decoding="async"
                     />
                   ) : (
                     <div className="flex size-full flex-col items-center justify-center gap-1.5 text-gold-600/45">
-                      <ImagePlus className="size-7" />
-                      <span className="text-[0.62rem] font-semibold uppercase tracking-wider">
-                        No photo
+                      <ImagePlus className="size-8" />
+                      <span className="text-[0.78rem] font-medium">
+                        No photo yet
                       </span>
                     </div>
                   )}
-                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
-                    <Badge className="border-white/60 bg-white/90 text-brown-700 shadow-sm">
-                      {formatPricePerKg(product.price_per_kg)}
-                    </Badge>
-                    {isAdmin ? (
+                  {isAdmin ? (
+                    <div className="absolute right-2.5 top-2.5">
                       <ProductActiveToggle
                         productId={product.id}
                         productName={product.name}
                         active={product.active}
                       />
-                    ) : (
-                      <Badge
-                        className={
-                          product.active
-                            ? "border-emerald-200 bg-emerald-50/95 text-emerald-700"
-                            : "border-stone-200 bg-stone-100/95 text-stone-600"
-                        }
-                      >
-                        {product.active ? "Active" : "Inactive"}
-                      </Badge>
-                    )}
-                  </div>
+                    </div>
+                  ) : (
+                    <span className="absolute right-2.5 top-2.5 rounded-[3px] border border-cream-50/50 bg-maroon-950/55 px-2 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-cream-50">
+                      {product.active ? "Active" : "Inactive"}
+                    </span>
+                  )}
                 </div>
 
-                <div className="flex flex-1 flex-col p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <h2 className="font-display text-lg font-semibold leading-tight text-maroon-900">
-                      {product.name}
-                    </h2>
-                    <span className="shrink-0 font-display text-lg font-semibold tabular-nums text-maroon-800">
-                      {formatINR(product.price_per_kg)}
-                      <span className="ml-0.5 text-[0.62rem] font-sans font-medium text-brown-700/45">
-                        /kg
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 className="font-display text-[1.4rem] font-medium leading-tight text-maroon-900">
+                        {product.name}
+                      </h2>
+                      {marathi ? (
+                        <p className="mt-0.5 text-[0.95rem] leading-snug text-brown-700/65">
+                          {marathi}
+                        </p>
+                      ) : null}
+                    </div>
+                    <p className="shrink-0 text-right">
+                      <span className="font-mono text-[1rem] font-medium tabular-nums text-maroon-800">
+                        {formatINR(product.price_per_kg)}
                       </span>
-                    </span>
+                      <span className="block text-[0.78rem] text-brown-700/50">
+                        per kg
+                      </span>
+                    </p>
                   </div>
 
-                  <p className="mt-1.5 line-clamp-2 min-h-[2.4rem] text-[0.74rem] leading-relaxed text-brown-700/65">
+                  <p className="mt-3 line-clamp-2 min-h-[2.8rem] text-[0.9rem] leading-relaxed text-brown-700/70">
                     {product.description ||
                       "A homemade Faral favourite, prepared fresh for every order."}
                   </p>
@@ -195,43 +195,42 @@ export default async function ProductsPage() {
                   {productStats &&
                   (productStats.order_count > 0 ||
                     productStats.cancelled_kg > 0) ? (
-                    <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-lg border border-cream-200 bg-cream-50/75 px-2.5 py-2 text-center">
-                      <div>
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-brown-700/40">
+                    <dl className="mt-4 grid grid-cols-3 border-t border-maroon-900/10 pt-3 text-center">
+                      <div className="border-r border-maroon-900/10">
+                        <dt className="text-[0.75rem] text-brown-700/55">
                           Orders
-                        </p>
-                        <p className="mt-0.5 text-[0.74rem] font-semibold tabular-nums text-brown-900">
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-[0.85rem] font-medium text-brown-900">
                           {productStats.order_count}
-                        </p>
+                        </dd>
                       </div>
-                      <div>
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-brown-700/40">
+                      <div className="border-r border-maroon-900/10">
+                        <dt className="text-[0.75rem] text-brown-700/55">
                           Sold
-                        </p>
-                        <p className="mt-0.5 text-[0.74rem] font-semibold tabular-nums text-brown-900">
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-[0.85rem] font-medium text-brown-900">
                           {formatKg(productStats.total_kg)}
-                        </p>
+                        </dd>
                       </div>
                       <div>
-                        <p className="text-[0.55rem] font-bold uppercase tracking-wider text-brown-700/40">
+                        <dt className="text-[0.75rem] text-brown-700/55">
                           Sales
-                        </p>
-                        <p className="mt-0.5 text-[0.74rem] font-semibold tabular-nums text-maroon-900">
+                        </dt>
+                        <dd className="mt-0.5 font-mono text-[0.85rem] font-medium text-maroon-900">
                           {formatINR(productStats.total_sales)}
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   ) : (
-                    <p className="mt-3 flex items-center gap-1.5 rounded-lg border border-dashed border-cream-300 bg-cream-50/60 px-2.5 py-2 text-[0.64rem] text-brown-700/45">
-                      <Sparkles className="size-3 text-gold-600/60" />
-                      Not ordered yet — add it to a new order.
+                    <p className="mt-4 border-t border-maroon-900/10 pt-3 text-[0.82rem] text-brown-700/50">
+                      Not ordered yet.
                     </p>
                   )}
 
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-4">
                     <Link
                       href="/orders/new"
-                      className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-1.5 text-[0.68rem] font-semibold text-maroon-700 transition hover:bg-cream-100"
+                      className="inline-flex min-h-9 items-center gap-1.5 text-[0.85rem] font-medium text-maroon-700 transition hover:text-maroon-900 hover:underline"
                     >
                       <ShoppingBasket className="size-3.5" /> Use in an order
                     </Link>
@@ -258,7 +257,7 @@ export default async function ProductsPage() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold-500/20 bg-white/60 px-4 py-3.5 text-[0.68rem] leading-relaxed text-brown-700/55">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-maroon-900/15 px-1 py-3 text-[0.82rem] leading-relaxed text-brown-700/60">
         <p className="flex items-start gap-2">
           <Package className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
           Order items store their own product name and rate. Changing a price
@@ -266,7 +265,7 @@ export default async function ProductsPage() {
         </p>
         <Link
           href="/reports"
-          className="font-semibold text-maroon-700 hover:underline"
+          className="font-medium text-maroon-700 hover:underline"
         >
           See item-wise sales
         </Link>

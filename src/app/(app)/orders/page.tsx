@@ -95,18 +95,20 @@ export default async function OrdersPage({
         title="All orders"
         description="Search every order, follow production status and keep payment records up to date."
         actions={
-          <Link
-            href="/orders/new"
-            className={buttonClasses({ variant: "primary" })}
-          >
-            <Plus className="size-4" /> New order
-          </Link>
+          <div className="hidden sm:block">
+            <Link
+              href="/orders/new"
+              className={buttonClasses({ variant: "primary" })}
+            >
+              <Plus className="size-4" /> New order
+            </Link>
+          </div>
         }
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DateRangeFilter defaultKey="all" />
-        <p className="text-[0.68rem] text-brown-700/50">
+        <p className="text-[0.88rem] text-brown-700/50">
           <span className="font-semibold text-brown-800">
             {count.toLocaleString("en-IN")}
           </span>{" "}
@@ -221,11 +223,11 @@ function OrderTableRow({ order }: { order: OrderListItem }) {
       <td>
         <Link
           href={`/orders/${order.id}`}
-          className="font-semibold text-maroon-800 hover:underline"
+          className="whitespace-nowrap font-mono text-[0.82rem] font-medium text-maroon-800 hover:underline"
         >
           {order.order_number}
         </Link>
-        <p className="mt-0.5 text-[0.66rem] text-brown-700/45">
+        <p className="mt-0.5 text-[0.8rem] text-brown-700/45">
           {formatDate(order.order_date)}
         </p>
       </td>
@@ -236,40 +238,40 @@ function OrderTableRow({ order }: { order: OrderListItem }) {
         >
           {order.customer_name}
         </Link>
-        <p className="mt-0.5 text-[0.66rem] text-brown-700/45">
+        <p className="mt-0.5 text-[0.8rem] text-brown-700/45">
           {displayPhone(order.customer_mobile)}
         </p>
       </td>
       <td>
         <p
-          className="max-w-[15rem] text-[0.78rem] leading-snug text-brown-800"
+          className="max-w-[15rem] text-[0.92rem] leading-snug text-brown-800"
           title={order.product_names}
         >
           {order.product_names
             ? truncate(order.product_names, 46)
             : "No items"}
         </p>
-        <p className="mt-0.5 text-[0.66rem] text-brown-700/45">
+        <p className="mt-0.5 text-[0.8rem] text-brown-700/45">
           {order.item_count} {order.item_count === 1 ? "item" : "items"} ·{" "}
           {formatKg(order.total_kg)}
         </p>
       </td>
       <td>
-        <p className={`text-[0.78rem] font-medium ${DELIVERY_TONE[delivery.tone]}`}>
+        <p className={`text-[0.92rem] font-medium ${DELIVERY_TONE[delivery.tone]}`}>
           {delivery.text}
         </p>
-        <p className="mt-0.5 text-[0.64rem] text-brown-700/40">
+        <p className="mt-0.5 text-[0.78rem] text-brown-700/40">
           {delivery.text === "Overdue"
             ? formatDate(order.delivery_date)
             : "Promised"}
         </p>
       </td>
       <td className="text-right">
-        <p className="font-display text-[0.94rem] font-semibold tabular-nums text-maroon-900">
+        <p className="font-mono text-[0.94rem] font-semibold tabular-nums text-maroon-900">
           {formatINR(order.total)}
         </p>
         <p
-          className={`mt-0.5 text-[0.64rem] font-medium tabular-nums ${
+          className={`mt-0.5 whitespace-nowrap text-[0.78rem] font-medium tabular-nums ${
             Number(order.remaining_amount) > 0
               ? "text-red-700"
               : "text-emerald-700"
@@ -313,11 +315,11 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
         <div className="min-w-0">
           <Link
             href={`/orders/${order.id}`}
-            className="text-sm font-bold text-maroon-800 hover:underline"
+            className="whitespace-nowrap font-mono text-[0.85rem] font-medium text-maroon-800 hover:underline"
           >
             {order.order_number}
           </Link>
-          <p className="text-[0.66rem] text-brown-700/45">
+          <p className="text-[0.8rem] text-brown-700/45">
             {formatDate(order.order_date)} · {order.item_count}{" "}
             {order.item_count === 1 ? "item" : "items"}
           </p>
@@ -333,29 +335,29 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
           >
             {order.customer_name}
           </Link>
-          <p className="text-[0.68rem] text-brown-700/50">
+          <p className="text-[0.88rem] text-brown-700/50">
             {displayPhone(order.customer_mobile)}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="font-display text-base font-semibold tabular-nums text-maroon-900">
+          <p className="font-mono text-base font-semibold tabular-nums text-maroon-900">
             {formatINR(order.total)}
           </p>
           <PaymentBadge status={order.payment_status} className="mt-1" />
         </div>
       </div>
 
-      <p className="mt-2 line-clamp-2 text-[0.7rem] leading-relaxed text-brown-700/65">
+      <p className="mt-2 line-clamp-2 text-[0.88rem] leading-relaxed text-brown-700/65">
         {order.product_names || "No items"} · {formatKg(order.total_kg)}
       </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2 rounded-lg border border-cream-200 bg-cream-50/70 px-3 py-2">
         <div>
-          <p className="flex items-center gap-1 text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/45">
+          <p className="flex items-center gap-1 text-[0.75rem] font-medium text-brown-700/45">
             <Truck className="size-2.5" /> Delivery
           </p>
           <p
-            className={`mt-0.5 text-[0.7rem] font-semibold ${
+            className={`mt-0.5 text-[0.88rem] font-semibold ${
               DELIVERY_TONE[delivery.tone]
             }`}
           >
@@ -367,11 +369,11 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
           </p>
         </div>
         <div className="text-right">
-          <p className="flex items-center justify-end gap-1 text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/45">
+          <p className="flex items-center justify-end gap-1 text-[0.75rem] font-medium text-brown-700/45">
             <CalendarDays className="size-2.5" /> Balance
           </p>
           <p
-            className={`mt-0.5 text-[0.7rem] font-semibold tabular-nums ${
+            className={`mt-0.5 text-[0.88rem] font-semibold tabular-nums ${
               Number(order.remaining_amount) > 0
                 ? "text-red-700"
                 : "text-emerald-700"
@@ -393,7 +395,7 @@ function OrderMobileCard({ order }: { order: OrderListItem }) {
         />
         <Link
           href={`/orders/${order.id}`}
-          className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-[0.7rem] font-semibold text-maroon-700 hover:bg-cream-100"
+          className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-[0.88rem] font-semibold text-maroon-700 hover:bg-cream-100"
         >
           Open order <ArrowRight className="size-3" />
         </Link>

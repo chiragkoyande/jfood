@@ -148,7 +148,7 @@ export function PaymentUpdateDialog({
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+              className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
             >
               <CircleAlert className="mt-0.5 size-4 shrink-0" />
               {error}
@@ -217,7 +217,7 @@ export function PaymentUpdateDialog({
             </Field>
           </div>
 
-          <div className="rounded-xl border border-cream-200 bg-cream-50/80 px-4 py-3">
+          <div className="rounded-lg border border-cream-200 bg-cream-50/80 px-4 py-3">
             <div className="flex items-center justify-between gap-3 text-sm">
               <span className="text-brown-700/65">Order total</span>
               <span className="font-semibold tabular-nums text-maroon-900">
@@ -227,7 +227,7 @@ export function PaymentUpdateDialog({
             <div className="mt-1.5 flex items-center justify-between gap-3 text-sm">
               <span className="text-brown-700/65">Balance after this</span>
               <span
-                className={`font-display text-base font-semibold tabular-nums ${
+                className={`font-mono text-base font-semibold tabular-nums ${
                   preview.remaining > 0 ? "text-red-700" : "text-emerald-700"
                 }`}
               >
@@ -250,7 +250,7 @@ export function PaymentUpdateDialog({
                     ),
                   )
                 }
-                className="text-[0.66rem] font-semibold text-maroon-700 underline decoration-gold-400 underline-offset-2 hover:text-maroon-900"
+                className="text-[0.8rem] font-semibold text-maroon-700 underline decoration-gold-400 underline-offset-2 hover:text-maroon-900"
                 disabled={pending}
               >
                 Mark balance as paid
@@ -258,7 +258,7 @@ export function PaymentUpdateDialog({
             </div>
           </div>
 
-          <p className="text-[0.68rem] leading-relaxed text-brown-700/45">
+          <p className="text-[0.88rem] leading-relaxed text-brown-700/45">
             Payment status is recalculated from the saved total and amount
             received. It cannot be set manually.
           </p>

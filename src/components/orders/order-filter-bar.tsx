@@ -28,7 +28,7 @@ export function OrderFilterBar({
     <form
       method="get"
       action={pathname}
-      className="paper-panel rounded-2xl p-3 sm:p-3.5"
+      className="paper-panel rounded-[10px] p-3 sm:p-3.5"
       role="search"
       aria-label="Filter orders"
     >

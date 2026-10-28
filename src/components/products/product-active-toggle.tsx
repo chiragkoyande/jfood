@@ -52,10 +52,10 @@ export function ProductActiveToggle({
           : "Hidden from new orders — click to make available"
       }
       className={cn(
-        "inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.64rem] font-bold transition",
+        "inline-flex min-h-7 items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[0.72rem] font-bold uppercase tracking-[0.07em] transition",
         optimisticActive
-          ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-          : "border-stone-300 bg-stone-100 text-stone-600 hover:bg-stone-200",
+          ? "border-cream-50/60 bg-cream-50/95 text-maroon-900 hover:bg-cream-50"
+          : "border-cream-50/40 bg-maroon-950/40 text-cream-100 hover:bg-maroon-950/60",
       )}
     >
       {pending ? (

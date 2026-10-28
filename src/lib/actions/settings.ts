@@ -29,6 +29,7 @@ export async function saveSettingsAction(
       address: String(formData.get("address") ?? ""),
       receiptNote: String(formData.get("receiptNote") ?? ""),
       receiptTerms: String(formData.get("receiptTerms") ?? ""),
+      dailyCapacityKg: Number(formData.get("dailyCapacityKg") ?? 0),
     });
 
     if (!parsed.success) {
@@ -82,6 +83,7 @@ export async function saveSettingsAction(
       parsed.data.address,
       parsed.data.receiptNote,
       parsed.data.receiptTerms,
+      parsed.data.dailyCapacityKg,
     ];
 
     const updated = await queryOne<IdRow>(
@@ -93,7 +95,8 @@ export async function saveSettingsAction(
                whatsapp = $4,
                address = $5,
                receipt_note = $6,
-               receipt_terms = $7
+               receipt_terms = $7,
+               daily_capacity_kg = $8
            where id = 1
            returning id`
         : `update public.business_settings
@@ -104,7 +107,8 @@ export async function saveSettingsAction(
                address = $5,
                receipt_note = $6,
                receipt_terms = $7,
-               logo_url = $8
+               daily_capacity_kg = $8,
+               logo_url = $9
            where id = 1
            returning id`,
       logoUrl === undefined ? values : [...values, logoUrl],

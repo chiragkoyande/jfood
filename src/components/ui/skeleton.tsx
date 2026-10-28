@@ -4,7 +4,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-lg bg-gradient-to-r from-cream-200/80 via-cream-100 to-cream-200/80",
+        "animate-pulse rounded-md bg-cream-200/70",
         className,
       )}
       aria-hidden="true"

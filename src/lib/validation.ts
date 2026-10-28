@@ -122,6 +122,10 @@ export const settingsInputSchema = z.object({
   address: z.string().trim().min(1, "Business address is required.").max(600),
   receiptNote: z.string().trim().max(1000),
   receiptTerms: z.string().trim().max(1000),
+  dailyCapacityKg: z
+    .number({ message: "Enter a daily capacity." })
+    .min(0, "Capacity cannot be negative.")
+    .max(100000, "Capacity is too large."),
 });
 
 export type SettingsInput = z.infer<typeof settingsInputSchema>;
@@ -153,6 +157,54 @@ export const teamMemberSchema = z.object({
     .max(72, "Password must be 72 characters or fewer."),
   role: z.enum(["admin", "staff"]),
 });
+
+export const festivalCutoffSchema = z
+  .object({
+    title: z.string().trim().min(1, "Give the cut-off a name.").max(120),
+    orderBy: dateString,
+    deliveryFrom: dateString,
+    deliveryTo: dateString,
+    note: optionalText(500),
+  })
+  .refine((value) => value.deliveryTo >= value.deliveryFrom, {
+    message: "The delivery window must end on or after it starts.",
+    path: ["deliveryTo"],
+  })
+  .refine((value) => value.orderBy <= value.deliveryFrom, {
+    message: "The order-by date must be before the delivery window.",
+    path: ["orderBy"],
+  });
+
+export type FestivalCutoffInput = z.infer<typeof festivalCutoffSchema>;
+
+export const orderRequestItemSchema = z.object({
+  productId: z.string().uuid(),
+  quantityKg: z.number().positive().max(10000),
+});
+
+export const orderRequestSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Your name is required.")
+    .max(120, "Name is too long."),
+  mobile: phone,
+  whatsapp: optionalText(20),
+  address: optionalText(500),
+  deliveryDate: z
+    .string()
+    .trim()
+    .refine((value) => !value || isValidDateString(value), "Choose a valid date.")
+    .optional()
+    .nullable(),
+  note: optionalText(1000),
+  items: z
+    .array(orderRequestItemSchema)
+    .min(1, "Choose at least one product.")
+    .max(50, "Choose 50 products or fewer."),
+});
+
+export type OrderRequestInput = z.infer<typeof orderRequestSchema>;
 
 export function flattenZodIssues(
   issues: z.ZodIssue[],

@@ -33,10 +33,10 @@ export function PrintDocument({
             <p className="font-display text-2xl font-bold uppercase tracking-[0.1em] text-maroon-900">
               {settings.business_name}
             </p>
-            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-gold-700">
+            <p className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-gold-700">
               {settings.tagline}
             </p>
-            <p className="mt-1 max-w-xs text-[0.62rem] leading-relaxed text-brown-700/70">
+            <p className="mt-1 max-w-xs text-[0.78rem] leading-relaxed text-brown-700/70">
               {settings.address}
             </p>
           </div>
@@ -48,10 +48,10 @@ export function PrintDocument({
           <p className="mt-0.5 text-sm font-bold text-brown-900">
             {order.order_number}
           </p>
-          <p className="text-[0.66rem] text-brown-700/65">
+          <p className="text-[0.8rem] text-brown-700/65">
             {formatDate(order.order_date)}
           </p>
-          <p className="mt-1 text-[0.62rem] text-brown-700/55">
+          <p className="mt-1 text-[0.78rem] text-brown-700/55">
             {settings.mobile} · WhatsApp {settings.whatsapp}
           </p>
         </div>
@@ -59,22 +59,22 @@ export function PrintDocument({
 
       <section className="mt-5 grid gap-4 border-b border-cream-300 pb-5 sm:grid-cols-2">
         <div>
-          <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-gold-700">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-gold-700">
             Billed to
           </p>
           <p className="mt-1 font-display text-base font-semibold text-maroon-900">
             {order.customer.name}
           </p>
-          <p className="text-[0.72rem] text-brown-800">
+          <p className="text-[0.9rem] text-brown-800">
             {order.customer.mobile}
           </p>
           {order.customer.address ? (
-            <p className="mt-0.5 max-w-xs text-[0.66rem] leading-relaxed text-brown-700/70">
+            <p className="mt-0.5 max-w-xs text-[0.8rem] leading-relaxed text-brown-700/70">
               {order.customer.address}
             </p>
           ) : null}
         </div>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[0.68rem] sm:justify-items-end sm:text-right">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[0.88rem] sm:justify-items-end sm:text-right">
           <PrintMeta label="Delivery date" value={formatDate(order.delivery_date)} />
           <PrintMeta label="Status" value={titleCase(order.status)} />
           <PrintMeta label="Items" value={`${order.items.length} · ${formatKg(totalKg)}`} />
@@ -91,7 +91,7 @@ export function PrintDocument({
         </div>
       </section>
 
-      <table className="mt-5 w-full border-collapse text-[0.74rem]">
+      <table className="mt-5 w-full border-collapse text-[0.9rem]">
         <thead>
           <tr className="bg-cream-100">
             <th className="border border-cream-300 px-2.5 py-2 text-left font-bold uppercase tracking-wide text-brown-700">
@@ -135,7 +135,7 @@ export function PrintDocument({
       </table>
 
       <section className="mt-5 flex flex-col items-end">
-        <dl className="w-full max-w-[17rem] space-y-1.5 text-[0.76rem]">
+        <dl className="w-full max-w-[17rem] space-y-1.5 text-[0.9rem]">
           <div className="flex justify-between gap-4">
             <dt className="text-brown-700/70">Subtotal</dt>
             <dd className="font-medium tabular-nums">{formatINR(order.subtotal)}</dd>
@@ -152,7 +152,7 @@ export function PrintDocument({
             <dt className="font-display text-base font-semibold text-maroon-900">
               Total
             </dt>
-            <dd className="font-display text-base font-bold tabular-nums text-maroon-900">
+            <dd className="font-mono text-base font-bold tabular-nums text-maroon-900">
               {formatINR(order.total)}
             </dd>
           </div>
@@ -172,7 +172,7 @@ export function PrintDocument({
       </section>
 
       {isReceipt ? (
-        <p className="mt-4 rounded border border-gold-500/30 bg-gold-50/50 px-3 py-2 text-[0.66rem] font-medium text-brown-800">
+        <p className="mt-4 rounded border border-gold-500/30 bg-gold-50/50 px-3 py-2 text-[0.8rem] font-medium text-brown-800">
           {Number(order.remaining_amount) > 0
             ? `Received with thanks. A balance of ${formatINR(order.remaining_amount)} is payable on delivery.`
             : "Received with thanks. This order is fully paid."}
@@ -181,25 +181,25 @@ export function PrintDocument({
 
       {order.notes ? (
         <section className="mt-4 border-t border-cream-300 pt-3">
-          <p className="text-[0.58rem] font-bold uppercase tracking-[0.12em] text-gold-700">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-gold-700">
             Notes
           </p>
-          <p className="mt-1 whitespace-pre-line text-[0.68rem] leading-relaxed text-brown-700">
+          <p className="mt-1 whitespace-pre-line text-[0.88rem] leading-relaxed text-brown-700">
             {order.notes}
           </p>
         </section>
       ) : null}
 
       <section className="mt-5 border-t border-cream-300 pt-3">
-        <p className="text-[0.66rem] leading-relaxed text-brown-700/75">
+        <p className="text-[0.8rem] leading-relaxed text-brown-700/75">
           {settings.receipt_note}
         </p>
-        <p className="mt-1 text-[0.62rem] leading-relaxed text-brown-700/55">
+        <p className="mt-1 text-[0.78rem] leading-relaxed text-brown-700/55">
           {settings.receipt_terms}
         </p>
       </section>
 
-      <footer className="mt-8 flex items-end justify-between gap-6 text-[0.62rem] text-brown-700/60">
+      <footer className="mt-8 flex items-end justify-between gap-6 text-[0.78rem] text-brown-700/60">
         <div>
           <p className="mb-8">Customer signature</p>
           <p className="border-t border-brown-700/30 pt-1 pr-10">
@@ -219,7 +219,7 @@ export function PrintDocument({
         </div>
       </footer>
 
-      <p className="mt-4 text-center text-[0.55rem] uppercase tracking-[0.18em] text-brown-700/35">
+      <p className="mt-4 text-center text-[0.72rem] uppercase tracking-[0.18em] text-brown-700/35">
         {settings.business_name} · {settings.tagline}
       </p>
     </div>

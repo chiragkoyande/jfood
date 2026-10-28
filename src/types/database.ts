@@ -37,6 +37,7 @@ export type BusinessSettingsRow = {
   logo_url: string | null;
   receipt_note: string;
   receipt_terms: string;
+  daily_capacity_kg: number;
   created_at: string;
   updated_at: string;
 };
@@ -171,4 +172,51 @@ export type ProductReportRowDb = {
   ready_kg: number;
   delivered_kg: number;
   cancelled_kg: number;
+};
+
+export type OrderEventRow = {
+  id: string;
+  order_id: string;
+  event_type: "created" | "status" | "payment" | "delivery" | "updated";
+  summary: string;
+  detail: string | null;
+  actor_id: string | null;
+  actor_name: string | null;
+  created_at: string;
+};
+
+export type FestivalCutoffRow = {
+  id: string;
+  title: string;
+  order_by: string;
+  delivery_from: string;
+  delivery_to: string;
+  note: string | null;
+  active: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type OrderRequestItem = {
+  product_id: string;
+  product_name: string;
+  quantity_kg: number;
+  price_per_kg: number;
+};
+
+export type OrderRequestRow = {
+  id: string;
+  request_number: string;
+  customer_name: string;
+  customer_mobile: string;
+  customer_whatsapp: string | null;
+  customer_address: string | null;
+  delivery_date: string | null;
+  note: string | null;
+  items: OrderRequestItem[];
+  status: "new" | "contacted" | "converted" | "dismissed";
+  order_id: string | null;
+  order_number: string | null;
+  created_at: string;
+  updated_at: string;
 };

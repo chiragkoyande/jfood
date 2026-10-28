@@ -69,10 +69,10 @@ export function ReportDocument({
             <p className="font-display text-2xl font-bold uppercase tracking-[0.1em] text-maroon-900">
               {settings.business_name}
             </p>
-            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-gold-700">
+            <p className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-gold-700">
               {settings.tagline}
             </p>
-            <p className="mt-1 max-w-xs text-[0.62rem] leading-relaxed text-brown-700/70">
+            <p className="mt-1 max-w-xs text-[0.78rem] leading-relaxed text-brown-700/70">
               {settings.address}
             </p>
           </div>
@@ -82,8 +82,8 @@ export function ReportDocument({
             Sales Report
           </p>
           <p className="mt-0.5 text-sm font-bold text-brown-900">{rangeLabel}</p>
-          <p className="text-[0.66rem] text-brown-700/65">{periodText}</p>
-          <p className="mt-1 text-[0.62rem] text-brown-700/55">
+          <p className="text-[0.8rem] text-brown-700/65">{periodText}</p>
+          <p className="mt-1 text-[0.78rem] text-brown-700/55">
             {settings.mobile} · WhatsApp {settings.whatsapp}
           </p>
         </div>
@@ -101,7 +101,7 @@ export function ReportDocument({
         />
       </section>
 
-      <table className="mt-5 w-full border-collapse text-[0.6rem]">
+      <table className="mt-5 w-full border-collapse text-[0.78rem]">
         <thead>
           <tr className="bg-cream-100">
             <th className="border border-cream-300 px-1.5 py-2 text-left font-bold uppercase tracking-wide text-brown-700">
@@ -142,7 +142,7 @@ export function ReportDocument({
               <td className="border border-cream-300 px-1.5 py-1.5 font-medium text-brown-900">
                 {row.product_name}
                 {!row.active ? (
-                  <span className="ml-1 text-[0.52rem] uppercase tracking-wide text-stone-500">
+                  <span className="ml-1 text-[0.72rem] uppercase tracking-wide text-stone-500">
                     (inactive)
                   </span>
                 ) : null}
@@ -179,7 +179,7 @@ export function ReportDocument({
         </tbody>
         <tfoot>
           <tr className="bg-cream-100/80">
-            <td className="border border-cream-300 px-1.5 py-2 text-[0.58rem] font-bold uppercase tracking-wide text-brown-700">
+            <td className="border border-cream-300 px-1.5 py-2 text-[0.75rem] font-bold uppercase tracking-wide text-brown-700">
               Total
             </td>
             <td className="border border-cream-300 px-1.5 py-2 text-right font-bold tabular-nums">
@@ -213,21 +213,21 @@ export function ReportDocument({
         </tfoot>
       </table>
 
-      <section className="mt-4 flex flex-wrap items-start justify-between gap-4 border-t border-cream-300 pt-3 text-[0.62rem] leading-relaxed text-brown-700/75">
+      <section className="mt-4 flex flex-wrap items-start justify-between gap-4 border-t border-cream-300 pt-3 text-[0.78rem] leading-relaxed text-brown-700/75">
         <p className="max-w-[32rem]">
           <span className="font-semibold text-brown-800">Method:</span> Sales,
           kilograms and order counts exclude cancelled orders. Cancelled
           quantities are shown separately. Figures use each order&apos;s saved
           item names and rates.
         </p>
-        <p className="text-right text-[0.58rem] text-brown-700/50">
+        <p className="text-right text-[0.75rem] text-brown-700/50">
           Generated {formatDateTime(new Date().toISOString())}
           <br />
           For internal use · {settings.business_name}
         </p>
       </section>
 
-      <footer className="mt-8 flex items-end justify-between gap-6 text-[0.6rem] text-brown-700/60">
+      <footer className="mt-8 flex items-end justify-between gap-6 text-[0.78rem] text-brown-700/60">
         <div>
           <p className="mb-8">Prepared by</p>
           <p className="border-t border-brown-700/30 pt-1 pr-12">&nbsp;</p>
@@ -238,7 +238,7 @@ export function ReportDocument({
         </div>
       </footer>
 
-      <p className="mt-4 text-center text-[0.55rem] uppercase tracking-[0.18em] text-brown-700/35">
+      <p className="mt-4 text-center text-[0.72rem] uppercase tracking-[0.18em] text-brown-700/35">
         {settings.business_name} · {settings.tagline}
       </p>
     </div>
@@ -258,11 +258,11 @@ function SummaryTile({
 }) {
   return (
     <div className="rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-2">
-      <p className="text-[0.55rem] font-bold uppercase tracking-[0.09em] text-brown-700/55">
+      <p className="text-[0.72rem] font-bold uppercase tracking-[0.09em] text-brown-700/55">
         {label}
       </p>
       <p
-        className={`mt-1 font-display text-base font-semibold tabular-nums ${
+        className={`mt-1 font-mono text-base font-semibold tabular-nums ${
           tone === "paid"
             ? "text-emerald-700"
             : tone === "due"

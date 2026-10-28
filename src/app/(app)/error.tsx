@@ -13,8 +13,8 @@ export default function AppError({
 }) {
   return (
     <div className="flex min-h-[60vh] items-center justify-center py-10">
-      <div className="paper-panel w-full max-w-lg rounded-2xl p-7 text-center">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-red-200 bg-red-50 text-red-700">
+      <div className="paper-panel w-full max-w-lg rounded-[10px] p-7 text-center">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-[10px] border border-red-200 bg-red-50 text-red-700">
           <AlertTriangle className="size-6" />
         </div>
         <h1 className="mt-5 font-display text-2xl font-semibold text-maroon-900">
@@ -25,7 +25,7 @@ export default function AppError({
           try again.
         </p>
         {process.env.NODE_ENV === "development" ? (
-          <pre className="mt-4 max-h-24 overflow-auto rounded-lg bg-brown-900 p-3 text-left text-[0.65rem] text-cream-100">
+          <pre className="mt-4 max-h-24 overflow-auto rounded-lg bg-brown-900 p-3 text-left text-[0.8rem] text-cream-100">
             {error.message}
           </pre>
         ) : null}
@@ -35,7 +35,7 @@ export default function AppError({
           </Button>
           <Link
             href="/dashboard"
-            className="inline-flex min-h-11 items-center rounded-xl border border-gold-500/35 bg-white/80 px-4 text-sm font-semibold text-maroon-800 hover:bg-gold-50"
+            className="inline-flex min-h-11 items-center rounded-lg border border-gold-500/35 bg-white/80 px-4 text-sm font-semibold text-maroon-800 hover:bg-gold-50"
           >
             Back to dashboard
           </Link>

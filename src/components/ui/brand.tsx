@@ -51,7 +51,7 @@ export function BrandLockup({
   return (
     <Link
       href={href}
-      className="group flex min-w-0 items-center gap-3 rounded-xl outline-offset-4"
+      className="group flex min-w-0 items-center gap-3 rounded-lg outline-offset-4"
       aria-label={`${name} — dashboard`}
     >
       <BrandMark
@@ -59,16 +59,16 @@ export function BrandLockup({
         size={compact ? 38 : 46}
         className={
           variant === "dark"
-            ? "ring-1 ring-gold-400/35 shadow-[0_4px_18px_-6px_rgba(0,0,0,0.55)]"
-            : "ring-1 ring-gold-500/30 shadow-sm"
+            ? "ring-1 ring-gold-400/40"
+            : "ring-1 ring-maroon-900/15"
         }
         priority
       />
       <span className="min-w-0">
         <span
           className={cn(
-            "block truncate font-display font-semibold uppercase leading-none tracking-[0.07em]",
-            compact ? "text-[0.95rem]" : "text-[1.02rem]",
+            "block truncate font-display font-medium leading-none tracking-[-0.01em]",
+            compact ? "text-[1.05rem]" : "text-[1.15rem]",
             variant === "dark" ? "text-gold-100" : "text-maroon-900",
           )}
         >
@@ -77,7 +77,7 @@ export function BrandLockup({
         {tagline ? (
           <span
             className={cn(
-              "mt-1 block truncate text-[0.58rem] font-semibold uppercase tracking-[0.13em]",
+              "mt-1 block truncate text-[0.75rem] font-medium tracking-normal",
               variant === "dark" ? "text-gold-300/65" : "text-brown-700/60",
             )}
           >

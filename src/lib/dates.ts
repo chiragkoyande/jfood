@@ -58,6 +58,10 @@ export function formatDate(
   return format(date, "dd MMM yyyy");
 }
 
+export function addDaysISO(value: string, days: number): string {
+  return format(addDays(parseISO(value), days), DATE_FORMAT);
+}
+
 export function formatDateShort(
   value: string | Date | null | undefined,
   fallback = "—",
@@ -66,6 +70,16 @@ export function formatDateShort(
   const date = typeof value === "string" ? parseISO(value.slice(0, 10)) : value;
   if (!isValid(date)) return fallback;
   return format(date, "dd MMM");
+}
+
+export function formatWeekday(
+  value: string | Date | null | undefined,
+  fallback = "—",
+): string {
+  if (!value) return fallback;
+  const date = typeof value === "string" ? parseISO(value.slice(0, 10)) : value;
+  if (!isValid(date)) return fallback;
+  return format(date, "EEEE");
 }
 
 export function formatDateTime(value: string | null | undefined): string {

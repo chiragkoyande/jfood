@@ -105,7 +105,7 @@ export function ProductReportTable({
                 <td>
                   <div className="flex items-center gap-2.5">
                     {showImage && row.image_url ? (
-                      <span className="relative size-9 shrink-0 overflow-hidden rounded-lg border border-cream-300 bg-cream-100">
+                      <span className="relative size-10 shrink-0 overflow-hidden rounded-md border border-maroon-900/12 bg-cream-100">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={row.image_url}
@@ -133,7 +133,7 @@ export function ProductReportTable({
                 <td className="text-right font-semibold tabular-nums">
                   {formatKg(row.total_kg)}
                 </td>
-                <td className="text-right font-display text-[0.95rem] font-semibold tabular-nums text-maroon-900">
+                <td className="text-right font-mono text-[0.95rem] font-semibold tabular-nums text-maroon-900">
                   {formatINR(row.total_sales)}
                 </td>
                 {statusFields.map((field) => {
@@ -158,7 +158,7 @@ export function ProductReportTable({
           </tbody>
           <tfoot>
             <tr className="border-t border-gold-500/25 bg-cream-100/70">
-              <td className="px-4 py-3 text-[0.68rem] font-bold uppercase tracking-wider text-brown-700">
+              <td className="px-4 py-3 text-[0.88rem] font-medium text-brown-700">
                 Total
               </td>
               <td className="px-4 py-3 text-right text-sm font-bold tabular-nums text-maroon-900">
@@ -167,7 +167,7 @@ export function ProductReportTable({
               <td className="px-4 py-3 text-right text-sm font-bold tabular-nums text-maroon-900">
                 {formatKg(totals.kg)}
               </td>
-              <td className="px-4 py-3 text-right font-display text-sm font-semibold tabular-nums text-maroon-900">
+              <td className="px-4 py-3 text-right font-mono text-sm font-semibold tabular-nums text-maroon-900">
                 {formatINR(totals.sales)}
               </td>
               {statusFields.map((field) => {
@@ -202,7 +202,7 @@ export function ProductReportTable({
           <article key={row.product_id} className="px-4 py-4">
             <div className="flex items-start gap-3">
               {showImage && row.image_url ? (
-                <span className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-cream-300">
+                <span className="relative size-14 shrink-0 overflow-hidden rounded-md border border-maroon-900/12">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={row.image_url}
@@ -214,7 +214,7 @@ export function ProductReportTable({
               ) : null}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-base font-semibold text-maroon-900">
+                  <h3 className="font-display text-[1.08rem] font-medium text-maroon-900">
                     {row.product_name}
                   </h3>
                   {!row.active ? (
@@ -223,7 +223,7 @@ export function ProductReportTable({
                     </Badge>
                   ) : null}
                 </div>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.7rem] text-brown-700/65">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.88rem] text-brown-700/65">
                   <span>
                     <strong className="font-semibold text-brown-800">
                       {formatInteger(row.order_count)}
@@ -239,10 +239,10 @@ export function ProductReportTable({
                 </div>
               </div>
               <div className="shrink-0 text-right">
-                <p className="font-display text-lg font-semibold text-maroon-900">
+                <p className="font-mono text-[1.05rem] font-medium text-maroon-900">
                   {formatINR(row.total_sales)}
                 </p>
-                <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/40">
+                <p className="text-[0.75rem] font-medium text-brown-700/40">
                   Sales
                 </p>
               </div>
@@ -253,10 +253,10 @@ export function ProductReportTable({
                 .map((field) => (
                   <span
                     key={field.key}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[0.62rem] font-semibold ${
+                    className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-1 text-[0.72rem] font-semibold ${
                       field.key === "cancelled_kg"
-                        ? "border-stone-200 bg-stone-50 text-stone-600"
-                        : "border-cream-300 bg-cream-50 text-brown-700"
+                        ? "border-stone-400/40 text-stone-600"
+                        : "border-maroon-900/15 text-brown-700"
                     }`}
                   >
                     <span className={`size-1.5 rounded-full ${field.dot}`} />
@@ -264,7 +264,7 @@ export function ProductReportTable({
                   </span>
                 ))}
               {statusFields.every((field) => row[field.key] === 0) ? (
-                <span className="text-[0.66rem] text-brown-700/45">
+                <span className="text-[0.8rem] text-brown-700/45">
                   No quantities in this period
                 </span>
               ) : null}
@@ -273,34 +273,34 @@ export function ProductReportTable({
         ))}
         <div className="grid grid-cols-2 gap-3 bg-cream-100/70 px-4 py-4 text-sm">
           <div>
-            <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/50">
+            <p className="text-[0.78rem] font-medium text-brown-700/50">
               Total orders
             </p>
-            <p className="mt-0.5 font-semibold text-maroon-900">
+            <p className="mt-0.5 font-mono font-medium text-maroon-900">
               {formatInteger(totals.orders)}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/50">
+            <p className="text-[0.78rem] font-medium text-brown-700/50">
               Total sales
             </p>
-            <p className="mt-0.5 font-display font-semibold text-maroon-900">
+            <p className="mt-0.5 font-mono font-medium text-maroon-900">
               {formatINR(totals.sales)}
             </p>
           </div>
           <div>
-            <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/50">
+            <p className="text-[0.78rem] font-medium text-brown-700/50">
               Total kg
             </p>
-            <p className="mt-0.5 font-semibold text-maroon-900">
+            <p className="mt-0.5 font-mono font-medium text-maroon-900">
               {formatKg(totals.kg)}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/50">
+            <p className="text-[0.78rem] font-medium text-brown-700/50">
               Cancelled kg
             </p>
-            <p className="mt-0.5 font-semibold text-stone-600">
+            <p className="mt-0.5 font-mono font-medium text-stone-600">
               {formatKg(totals.cancelled)}
             </p>
           </div>

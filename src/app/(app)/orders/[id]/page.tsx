@@ -12,13 +12,25 @@ import {
   Phone,
   Printer,
   ReceiptText,
+  Repeat2,
   Truck,
   UserRound,
   Wallet,
 } from "lucide-react";
-import { getCustomer, getOrderDetails, getSettings, isUuid } from "@/lib/data";
+import {
+  getCustomer,
+  getOrderDetails,
+  getOrderEvents,
+  getSettings,
+  isUuid,
+} from "@/lib/data";
 import { requireProfile } from "@/lib/auth/server";
-import { formatDate, formatDateTime, deliveryLabel } from "@/lib/dates";
+import {
+  formatDate,
+  formatDateTime,
+  formatWeekday,
+  deliveryLabel,
+} from "@/lib/dates";
 import { PageHeader } from "@/components/ui/page-header";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -26,6 +38,7 @@ import { Badge, OrderStatusBadge, PaymentBadge } from "@/components/ui/badge";
 import { OrderStatusSelect } from "@/components/orders/order-status-select";
 import { PaymentUpdateDialog } from "@/components/orders/payment-update-dialog";
 import { DeleteOrderButton } from "@/components/orders/delete-order-button";
+import { OrderTimeline } from "@/components/orders/order-timeline";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   displayPhone,
@@ -54,9 +67,10 @@ export default async function OrderDetailsPage({
   const order = await getOrderDetails(id);
   if (!order) notFound();
 
-  const [{ settings }, customerStats] = await Promise.all([
+  const [{ settings }, customerStats, events] = await Promise.all([
     getSettings(),
     getCustomer(order.customer_id),
+    getOrderEvents(order.id),
   ]);
 
   const totalKg = order.items.reduce(
@@ -83,8 +97,10 @@ export default async function OrderDetailsPage({
       <PageHeader
         eyebrow="Order detail"
         title={
-          <span className="flex flex-wrap items-center gap-2.5">
-            {order.order_number}
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[0.9em] font-medium tracking-[-0.04em]">
+              {order.order_number}
+            </span>
             <OrderStatusBadge status={order.status} />
           </span>
         }
@@ -107,7 +123,7 @@ export default async function OrderDetailsPage({
             <Link
               href={`/orders/${order.id}/print`}
               target="_blank"
-              className={buttonClasses({ variant: "outline", size: "md" })}
+              className={`${buttonClasses({ variant: "outline", size: "md" })} hidden sm:inline-flex`}
             >
               <Printer className="size-4" /> Print order
             </Link>
@@ -116,7 +132,7 @@ export default async function OrderDetailsPage({
       />
 
       {isCancelled ? (
-        <div className="rounded-xl border border-stone-300 bg-stone-100 px-4 py-3 text-sm font-medium text-stone-700">
+        <div className="rounded-lg border border-stone-300 bg-stone-100 px-4 py-3 text-sm font-medium text-stone-700">
           This order is cancelled. It stays in the ledger but is excluded from
           sales, kilograms and product totals in reports.
         </div>
@@ -125,49 +141,51 @@ export default async function OrderDetailsPage({
       <Card className="overflow-hidden">
         <div className="grid grid-cols-2 divide-cream-200 sm:grid-cols-4 sm:divide-x">
           <div className="border-b border-cream-200 p-4 sm:border-b-0">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/50">
+            <p className="text-[0.78rem] font-semibold text-brown-700/50">
               Order total
             </p>
-            <p className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-maroon-900">
+            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-maroon-900">
               {formatINR(order.total)}
             </p>
-            <p className="mt-0.5 text-[0.66rem] text-brown-700/50">
+            <p className="mt-0.5 text-[0.8rem] text-brown-700/50">
               {order.items.length} {order.items.length === 1 ? "item" : "items"}{" "}
               · {formatKg(totalKg)}
             </p>
           </div>
           <div className="border-b border-cream-200 p-4 sm:border-b-0">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/50">
+            <p className="text-[0.78rem] font-semibold text-brown-700/50">
               Payment
             </p>
             <div className="mt-2">
               <PaymentBadge status={order.payment_status} />
             </div>
-            <p className="mt-1.5 text-[0.66rem] text-brown-700/50">
+            <p className="mt-1.5 text-[0.8rem] text-brown-700/50">
               {formatINR(order.paid_amount)} received ·{" "}
               {formatINR(order.remaining_amount)} due
             </p>
           </div>
           <div className="p-4">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/50">
+            <p className="text-[0.78rem] font-semibold text-brown-700/50">
               Delivery
             </p>
             <p className={`mt-1.5 flex items-center gap-1.5 text-sm font-semibold ${deliveryTone}`}>
               <Truck className="size-3.5" /> {delivery.text}
             </p>
-            <p className="mt-0.5 text-[0.66rem] text-brown-700/50">
-              {formatDate(order.delivery_date)}
+            <p className="mt-0.5 text-[0.8rem] text-brown-700/50">
+              {delivery.text === formatDate(order.delivery_date)
+                ? formatWeekday(order.delivery_date)
+                : formatDate(order.delivery_date)}
             </p>
           </div>
           <div className="p-4">
-            <p className="text-[0.62rem] font-bold uppercase tracking-[0.09em] text-brown-700/50">
+            <p className="text-[0.78rem] font-semibold text-brown-700/50">
               Prepared / supplied
             </p>
             <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-brown-800">
               <ChefHat className="size-3.5 text-gold-700" />
               {order.prepared_by || "Not assigned"}
             </p>
-            <p className="mt-0.5 text-[0.66rem] text-brown-700/50">
+            <p className="mt-0.5 text-[0.8rem] text-brown-700/50">
               Updated {formatDateTime(order.updated_at)}
             </p>
           </div>
@@ -201,15 +219,15 @@ export default async function OrderDetailsPage({
                     <div key={item.id} className="px-4 py-3.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-maroon-900">
+                          <p className="text-[0.95rem] font-medium text-maroon-900">
                             {item.product_name}
                           </p>
-                          <p className="mt-0.5 text-[0.68rem] text-brown-700/55">
+                          <p className="mt-0.5 text-[0.88rem] text-brown-700/55">
                             {formatKg(item.quantity_kg)} ×{" "}
                             {formatPricePerKg(item.price_per_kg)}
                           </p>
                         </div>
-                        <p className="shrink-0 font-display text-base font-semibold tabular-nums text-maroon-900">
+                        <p className="shrink-0 font-mono text-base font-semibold tabular-nums text-maroon-900">
                           {formatINR(item.total_amount)}
                         </p>
                       </div>
@@ -239,7 +257,7 @@ export default async function OrderDetailsPage({
                           <td className="text-right tabular-nums">
                             {formatPricePerKg(item.price_per_kg)}
                           </td>
-                          <td className="text-right font-display font-semibold tabular-nums text-maroon-900">
+                          <td className="text-right font-mono font-semibold tabular-nums text-maroon-900">
                             {formatINR(item.total_amount)}
                           </td>
                         </tr>
@@ -269,7 +287,7 @@ export default async function OrderDetailsPage({
                 <div className="border-t border-gold-500/20 pt-2">
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="font-semibold text-maroon-900">Total</dt>
-                    <dd className="font-display text-xl font-semibold tabular-nums text-maroon-900">
+                    <dd className="font-mono text-xl font-semibold tabular-nums text-maroon-900">
                       {formatINR(order.total)}
                     </dd>
                   </div>
@@ -314,6 +332,8 @@ export default async function OrderDetailsPage({
               )}
             </CardBody>
           </Card>
+
+          <OrderTimeline events={events} orderTotal={Number(order.total)} />
         </div>
 
         <div className="space-y-4">
@@ -324,7 +344,7 @@ export default async function OrderDetailsPage({
               action={
                 <Link
                   href={`/customers/${order.customer_id}`}
-                  className="text-[0.7rem] font-semibold text-maroon-700 hover:underline"
+                  className="text-[0.88rem] font-semibold text-maroon-700 hover:underline"
                 >
                   View profile
                 </Link>
@@ -344,12 +364,13 @@ export default async function OrderDetailsPage({
                   <p className="font-display text-base font-semibold text-maroon-900">
                     {order.customer.name}
                   </p>
-                  <p className="text-[0.7rem] text-brown-700/60">
+                  <p className="text-[0.88rem] text-brown-700/60">
                     {displayPhone(order.customer.mobile)}
                   </p>
                   {customerStats ? (
-                    <p className="mt-1 text-[0.64rem] text-brown-700/45">
-                      {customerStats.total_orders} orders ·{" "}
+                    <p className="mt-1 text-[0.78rem] text-brown-700/45">
+                      {customerStats.total_orders}{" "}
+                      {customerStats.total_orders === 1 ? "order" : "orders"} ·{" "}
                       {formatINR(customerStats.total_spent)} lifetime
                     </p>
                   ) : null}
@@ -357,7 +378,7 @@ export default async function OrderDetailsPage({
               </div>
 
               {order.customer.address ? (
-                <p className="flex items-start gap-2 border-t border-cream-200 pt-3 text-[0.72rem] leading-relaxed text-brown-700/65">
+                <p className="flex items-start gap-2 border-t border-cream-200 pt-3 text-[0.9rem] leading-relaxed text-brown-700/65">
                   <MapPin className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
                   {order.customer.address}
                 </p>
@@ -366,7 +387,7 @@ export default async function OrderDetailsPage({
               <div className="flex flex-wrap gap-2 border-t border-cream-200 pt-3">
                 <a
                   href={telHref(order.customer.mobile)}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gold-500/25 bg-white/80 px-3 text-[0.7rem] font-semibold text-brown-700 transition hover:bg-gold-50"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gold-500/25 bg-white/80 px-3 text-[0.88rem] font-semibold text-brown-700 transition hover:bg-gold-50"
                 >
                   <Phone className="size-3" /> Call
                 </a>
@@ -377,20 +398,26 @@ export default async function OrderDetailsPage({
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-[0.7rem] font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-maroon-900/25 px-3 text-[0.88rem] font-medium text-brown-700 transition hover:border-maroon-900/40 hover:bg-cream-50"
                 >
                   <MessageCircle className="size-3" /> WhatsApp update
                 </a>
                 <Link
+                  href={`/orders/new?repeat=${order.id}`}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-cream-300 bg-cream-100 px-3 text-[0.88rem] font-semibold text-maroon-800 transition hover:bg-cream-200"
+                >
+                  <Repeat2 className="size-3" /> Repeat order
+                </Link>
+                <Link
                   href={`/orders/new?customer=${order.customer_id}`}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-cream-300 bg-cream-100 px-3 text-[0.7rem] font-semibold text-maroon-800 transition hover:bg-cream-200"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-maroon-900/15 px-3 text-[0.88rem] font-medium text-brown-700 transition hover:bg-cream-50"
                 >
                   New order
                 </Link>
               </div>
 
               {order.customer.notes ? (
-                <p className="rounded-lg bg-cream-100/70 px-3 py-2 text-[0.68rem] leading-relaxed text-brown-700/60">
+                <p className="rounded-lg bg-cream-100/70 px-3 py-2 text-[0.88rem] leading-relaxed text-brown-700/60">
                   <span className="font-semibold text-brown-800">
                     Client note:
                   </span>{" "}
@@ -407,30 +434,30 @@ export default async function OrderDetailsPage({
               action={<PaymentBadge status={order.payment_status} />}
             />
             <CardBody className="space-y-4">
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-cream-200 bg-cream-50/80 px-3 py-2.5">
-                  <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/45">
+              <dl className="grid grid-cols-2 divide-x divide-maroon-900/12 border-y border-maroon-900/12 py-3">
+                <div className="pr-3">
+                  <dt className="text-[0.78rem] text-brown-700/55">
                     Received
-                  </p>
-                  <p className="mt-1 font-display text-lg font-semibold tabular-nums text-emerald-800">
+                  </dt>
+                  <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-leaf-600">
                     {formatINR(order.paid_amount)}
-                  </p>
+                  </dd>
                 </div>
-                <div className="rounded-xl border border-cream-200 bg-cream-50/80 px-3 py-2.5">
-                  <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/45">
+                <div className="pl-3">
+                  <dt className="text-[0.78rem] text-brown-700/55">
                     Balance
-                  </p>
-                  <p
-                    className={`mt-1 font-display text-lg font-semibold tabular-nums ${
+                  </dt>
+                  <dd
+                    className={`mt-1 font-mono text-lg font-medium tabular-nums ${
                       Number(order.remaining_amount) > 0
                         ? "text-red-700"
-                        : "text-emerald-700"
+                        : "text-leaf-600"
                     }`}
                   >
                     {formatINR(order.remaining_amount)}
-                  </p>
+                  </dd>
                 </div>
-              </div>
+              </dl>
               <PaymentUpdateDialog
                 orderId={order.id}
                 orderNumber={order.order_number}
@@ -438,7 +465,7 @@ export default async function OrderDetailsPage({
                 discount={Number(order.discount)}
                 paidAmount={Number(order.paid_amount)}
               />
-              <p className="text-[0.66rem] leading-relaxed text-brown-700/45">
+              <p className="text-[0.8rem] leading-relaxed text-brown-700/45">
                 Discounts and payments update the balance immediately. Payment
                 status is always derived from the amounts.
               </p>
@@ -477,7 +504,7 @@ export default async function OrderDetailsPage({
                 value={formatDateTime(order.updated_at)}
               />
               <div className="border-t border-cream-200 pt-3">
-                <p className="mb-2 text-[0.62rem] font-bold uppercase tracking-wider text-brown-700/45">
+                <p className="mb-2 text-[0.78rem] font-medium text-brown-700/45">
                   Change status
                 </p>
                 <OrderStatusSelect orderId={order.id} status={order.status} />
@@ -509,10 +536,10 @@ function MetaRow({
     <div className="flex items-start gap-2.5">
       <span className="mt-0.5 text-gold-700">{icon}</span>
       <div className="min-w-0">
-        <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/40">
+        <p className="text-[0.78rem] font-medium text-brown-700/40">
           {label}
         </p>
-        <p className="text-[0.78rem] font-medium text-brown-800">{value}</p>
+        <p className="text-[0.92rem] font-medium text-brown-800">{value}</p>
       </div>
     </div>
   );

@@ -6,9 +6,10 @@ import { processAuthMiddleware } from "@neondatabase/auth/server";
  *
  * `/login` is where unauthenticated staff land. `/api/auth` is the Neon Auth
  * proxy itself; it must be reachable to sign in, and the route handler blocks
- * self-signup and admin proxy paths.
+ * self-signup and admin proxy paths. `/request` is the public order-request
+ * form: it creates an inbox item only, never an order.
  */
-const SKIP_ROUTES = ["/login", "/api/auth"] as const;
+const SKIP_ROUTES = ["/login", "/api/auth", "/request"] as const;
 
 export async function middleware(request: NextRequest) {
   const baseUrl = process.env.NEON_AUTH_BASE_URL?.trim();

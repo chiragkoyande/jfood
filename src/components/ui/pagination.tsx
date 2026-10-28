@@ -29,7 +29,7 @@ export function Pagination({
 
   if (pageCount <= 1) {
     return (
-      <p className="text-xs text-brown-700/60">
+      <p className="text-[0.9rem] text-brown-700/65">
         {total.toLocaleString("en-IN")} {label}
       </p>
     );
@@ -37,7 +37,7 @@ export function Pagination({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-brown-700/60">
+      <p className="text-[0.9rem] text-brown-700/65">
         Page <span className="font-semibold text-brown-800">{page}</span> of{" "}
         {pageCount} · {total.toLocaleString("en-IN")} {label}
       </p>
@@ -47,10 +47,10 @@ export function Pagination({
           aria-disabled={page <= 1}
           tabIndex={page <= 1 ? -1 : undefined}
           className={cn(
-            "inline-flex min-h-9 items-center gap-1 rounded-lg border border-gold-500/30 bg-white/80 px-3 text-xs font-semibold text-brown-700",
+            "inline-flex min-h-9 items-center gap-1 rounded-md border border-maroon-900/20 bg-cream-50 px-3 text-[0.9rem] font-medium text-brown-700",
             page <= 1
               ? "pointer-events-none opacity-40"
-              : "hover:border-gold-500/60 hover:bg-gold-50",
+              : "hover:border-maroon-900/35 hover:bg-cream-100",
           )}
         >
           <ChevronLeft className="size-3.5" /> Previous
@@ -60,10 +60,10 @@ export function Pagination({
           aria-disabled={page >= pageCount}
           tabIndex={page >= pageCount ? -1 : undefined}
           className={cn(
-            "inline-flex min-h-9 items-center gap-1 rounded-lg border border-gold-500/30 bg-white/80 px-3 text-xs font-semibold text-brown-700",
+            "inline-flex min-h-9 items-center gap-1 rounded-md border border-maroon-900/20 bg-cream-50 px-3 text-[0.9rem] font-medium text-brown-700",
             page >= pageCount
               ? "pointer-events-none opacity-40"
-              : "hover:border-gold-500/60 hover:bg-gold-50",
+              : "hover:border-maroon-900/35 hover:bg-cream-100",
           )}
         >
           Next <ChevronRight className="size-3.5" />

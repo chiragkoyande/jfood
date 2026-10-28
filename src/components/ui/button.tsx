@@ -14,26 +14,26 @@ type Size = "sm" | "md" | "lg" | "icon";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-maroon-800 text-cream-50 shadow-sm hover:bg-maroon-700 active:bg-maroon-900 border border-maroon-900/20",
+    "bg-maroon-800 text-cream-50 border border-maroon-900 hover:bg-maroon-700 active:bg-maroon-900",
   secondary:
-    "bg-white/80 text-maroon-800 border border-gold-500/35 shadow-sm hover:bg-gold-50 hover:border-gold-500/60",
+    "bg-cream-50 text-maroon-800 border border-maroon-900/18 hover:bg-cream-100 hover:border-maroon-900/30",
   outline:
-    "bg-transparent text-brown-800 border border-gold-500/40 hover:bg-gold-50/80 hover:border-gold-500/70",
+    "bg-transparent text-brown-800 border border-maroon-900/25 hover:bg-cream-50 hover:border-maroon-900/40",
   ghost:
-    "bg-transparent text-brown-700 hover:bg-cream-200/70 hover:text-maroon-800",
+    "bg-transparent text-brown-700 border border-transparent hover:bg-cream-200/60 hover:text-maroon-800",
   gold:
-    "bg-gradient-to-b from-gold-300 to-gold-500 text-maroon-950 border border-gold-600/40 shadow-[0_6px_18px_-8px_rgba(198,140,51,0.75)] hover:from-gold-200 hover:to-gold-400 active:from-gold-400 active:to-gold-500",
+    "bg-gold-500 text-maroon-950 border border-gold-600 hover:bg-gold-400 active:bg-gold-600",
   danger:
-    "bg-red-700 text-white border border-red-800/40 shadow-sm hover:bg-red-600 active:bg-red-800",
+    "bg-red-800 text-white border border-red-900 hover:bg-red-700 active:bg-red-900",
   subtle:
-    "bg-cream-200/70 text-brown-800 border border-cream-300 hover:bg-cream-200",
+    "bg-cream-200/70 text-brown-800 border border-maroon-900/10 hover:bg-cream-200",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-9 px-3 py-1.5 text-xs gap-1.5 rounded-lg",
-  md: "min-h-11 px-4 py-2.5 text-sm gap-2 rounded-xl",
-  lg: "min-h-12 px-5 py-3 text-sm gap-2 rounded-xl",
-  icon: "size-10 rounded-xl",
+  sm: "min-h-9 px-3 py-1.5 text-[0.9rem] gap-1.5 rounded-md",
+  md: "min-h-11 px-4 py-2.5 text-[0.92rem] gap-2 rounded-lg",
+  lg: "min-h-12 px-5 py-3 text-[0.95rem] gap-2 rounded-lg",
+  icon: "size-10 rounded-lg",
 };
 
 export function buttonClasses({
@@ -46,7 +46,7 @@ export function buttonClasses({
   className?: string;
 } = {}) {
   return cn(
-    "inline-flex items-center justify-center font-semibold tracking-[-0.01em] transition duration-150 disabled:pointer-events-none disabled:opacity-55 select-none whitespace-nowrap",
+    "inline-flex select-none items-center justify-center whitespace-nowrap font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-55",
     variants[variant],
     sizes[size],
     className,

@@ -47,12 +47,14 @@ export default async function CustomersPage({
         description="Every client, their order history and the balance still due — all in one place."
         actions={
           <>
-            <Link
-              href="/orders/new"
-              className={buttonClasses({ variant: "outline" })}
-            >
-              <UserPlus className="size-4" /> New order
-            </Link>
+            <div className="hidden sm:block">
+              <Link
+                href="/orders/new"
+                className={buttonClasses({ variant: "outline" })}
+              >
+                <UserPlus className="size-4" /> New order
+              </Link>
+            </div>
             <CustomerFormDialog />
           </>
         }
@@ -60,7 +62,7 @@ export default async function CustomersPage({
 
       <form
         method="get"
-        className="paper-panel flex flex-col gap-2 rounded-2xl p-3 sm:flex-row sm:items-center sm:p-3.5"
+        className="paper-panel flex flex-col gap-2 rounded-[10px] p-3 sm:flex-row sm:items-center sm:p-3.5"
         role="search"
       >
         <div className="relative flex-1">
@@ -93,7 +95,7 @@ export default async function CustomersPage({
         ) : null}
       </form>
 
-      <p className="text-[0.68rem] text-brown-700/50">
+      <p className="text-[0.88rem] text-brown-700/50">
         <span className="font-semibold text-brown-800">
           {count.toLocaleString("en-IN")}
         </span>{" "}
@@ -160,7 +162,7 @@ export default async function CustomersPage({
                     <tr key={customer.id}>
                       <td>
                         <div className="flex items-center gap-2.5">
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-gold-500/20 bg-cream-100 text-[0.66rem] font-bold text-maroon-800">
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-gold-500/20 bg-cream-100 text-[0.8rem] font-bold text-maroon-800">
                             {initials(customer.name)}
                           </span>
                           <div className="min-w-0">
@@ -170,7 +172,7 @@ export default async function CustomersPage({
                             >
                               {customer.name}
                             </Link>
-                            <p className="text-[0.66rem] text-brown-700/45">
+                            <p className="text-[0.8rem] text-brown-700/45">
                               {displayPhone(customer.mobile)}
                             </p>
                           </div>
@@ -181,17 +183,17 @@ export default async function CustomersPage({
                           {customer.total_orders}
                         </span>
                         {customer.active_orders > 0 ? (
-                          <p className="text-[0.62rem] text-amber-700">
+                          <p className="text-[0.78rem] text-leaf-600">
                             {customer.active_orders} active
                           </p>
                         ) : null}
                       </td>
-                      <td className="text-[0.76rem] text-brown-700/70">
+                      <td className="text-[0.9rem] text-brown-700/70">
                         {customer.last_order_date
                           ? formatDate(customer.last_order_date)
                           : "—"}
                       </td>
-                      <td className="text-right text-[0.78rem] tabular-nums">
+                      <td className="text-right text-[0.92rem] tabular-nums">
                         {formatKg(customer.total_kg)}
                       </td>
                       <td className="text-right font-semibold tabular-nums text-maroon-900">
@@ -199,7 +201,7 @@ export default async function CustomersPage({
                       </td>
                       <td className="text-right">
                         <span
-                          className={`text-[0.78rem] font-semibold tabular-nums ${
+                          className={`text-[0.92rem] font-semibold tabular-nums ${
                             Number(customer.total_remaining) > 0
                               ? "text-red-700"
                               : "text-emerald-700"
@@ -213,7 +215,7 @@ export default async function CustomersPage({
                       <td className="text-right">
                         <Link
                           href={`/customers/${customer.id}`}
-                          className="inline-flex min-h-8 items-center rounded-lg border border-gold-500/25 bg-white/80 px-2.5 text-[0.66rem] font-semibold text-maroon-700 hover:bg-gold-50"
+                          className="inline-flex min-h-8 items-center rounded-lg border border-gold-500/25 bg-white/80 px-2.5 text-[0.8rem] font-semibold text-maroon-700 hover:bg-gold-50"
                         >
                           Open
                         </Link>
@@ -259,15 +261,15 @@ function CustomerMobileCard({ customer }: { customer: CustomerWithStats }) {
           >
             {customer.name}
           </Link>
-          <p className="mt-0.5 flex items-center gap-1 text-[0.68rem] text-brown-700/55">
+          <p className="mt-0.5 flex items-center gap-1 text-[0.88rem] text-brown-700/55">
             <Phone className="size-2.5" /> {displayPhone(customer.mobile)}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="font-display text-base font-semibold tabular-nums text-maroon-900">
+          <p className="font-mono text-[0.95rem] font-medium tabular-nums text-maroon-900">
             {formatINR(customer.total_spent)}
           </p>
-          <p className="text-[0.6rem] uppercase tracking-wide text-brown-700/40">
+          <p className="text-[0.78rem] text-brown-700/40">
             Lifetime
           </p>
         </div>
@@ -275,27 +277,27 @@ function CustomerMobileCard({ customer }: { customer: CustomerWithStats }) {
 
       <div className="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-cream-200 bg-cream-50/70 px-3 py-2 text-center">
         <div>
-          <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/40">
+          <p className="text-[0.75rem] font-medium text-brown-700/40">
             Orders
           </p>
-          <p className="mt-0.5 text-xs font-semibold text-brown-900">
+          <p className="mt-0.5 font-mono text-[0.82rem] font-medium text-brown-900">
             {customer.total_orders}
           </p>
         </div>
         <div>
-          <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/40">
+          <p className="text-[0.75rem] font-medium text-brown-700/40">
             Total kg
           </p>
-          <p className="mt-0.5 text-xs font-semibold text-brown-900">
+          <p className="mt-0.5 font-mono text-[0.82rem] font-medium text-brown-900">
             {formatKg(customer.total_kg)}
           </p>
         </div>
         <div>
-          <p className="text-[0.58rem] font-bold uppercase tracking-wider text-brown-700/40">
+          <p className="text-[0.75rem] font-medium text-brown-700/40">
             Balance
           </p>
           <p
-            className={`mt-0.5 text-xs font-semibold ${
+            className={`mt-0.5 font-mono text-[0.82rem] font-medium ${
               Number(customer.total_remaining) > 0
                 ? "text-red-700"
                 : "text-emerald-700"
@@ -309,14 +311,14 @@ function CustomerMobileCard({ customer }: { customer: CustomerWithStats }) {
       </div>
 
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-[0.66rem] text-brown-700/45">
+        <p className="text-[0.8rem] text-brown-700/45">
           {customer.last_order_date
             ? `Last order ${formatDate(customer.last_order_date)}`
             : "No orders yet"}
         </p>
         <Link
           href={`/customers/${customer.id}`}
-          className="inline-flex min-h-8 items-center rounded-lg px-2 text-[0.7rem] font-semibold text-maroon-700 hover:bg-cream-100"
+          className="inline-flex min-h-8 items-center rounded-lg px-2 text-[0.88rem] font-semibold text-maroon-700 hover:bg-cream-100"
         >
           View profile
         </Link>

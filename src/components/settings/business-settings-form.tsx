@@ -40,6 +40,9 @@ export function BusinessSettingsForm({
   const [address, setAddress] = useState(settings.address);
   const [receiptNote, setReceiptNote] = useState(settings.receipt_note);
   const [receiptTerms, setReceiptTerms] = useState(settings.receipt_terms);
+  const [dailyCapacity, setDailyCapacity] = useState(
+    String(settings.daily_capacity_kg ?? 25),
+  );
   const [existingLogo, setExistingLogo] = useState<string | null>(logoUrl);
   const [preview, setPreview] = useState<string | null>(logoUrl);
   const [removeLogo, setRemoveLogo] = useState(false);
@@ -98,6 +101,10 @@ export function BusinessSettingsForm({
     if (!mobile.trim()) errors.mobile = "Mobile number is required.";
     if (!whatsapp.trim()) errors.whatsapp = "WhatsApp number is required.";
     if (!address.trim()) errors.address = "Business address is required.";
+    const capacity = Number(dailyCapacity);
+    if (!Number.isFinite(capacity) || capacity < 0) {
+      errors.dailyCapacityKg = "Enter a capacity of zero or more.";
+    }
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -116,6 +123,7 @@ export function BusinessSettingsForm({
     formData.set("address", address.trim());
     formData.set("receiptNote", receiptNote.trim());
     formData.set("receiptTerms", receiptTerms.trim());
+    formData.set("dailyCapacityKg", String(Number(dailyCapacity)));
     if (removeLogo) formData.set("removeLogo", "1");
     const file = fileInputRef.current?.files?.[0];
     if (file) formData.set("logo", file);
@@ -141,14 +149,14 @@ export function BusinessSettingsForm({
       {error ? (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+          className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           {error}
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-cream-200 bg-cream-100/50 p-3">
+      <div className="flex flex-wrap items-center gap-4 rounded-lg border border-cream-200 bg-cream-100/50 p-3">
         <span className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold-500/30 bg-white">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -176,7 +184,7 @@ export function BusinessSettingsForm({
               </button>
             ) : null}
           </div>
-          <p className="text-[0.64rem] leading-relaxed text-brown-700/45">
+          <p className="text-[0.78rem] leading-relaxed text-brown-700/45">
             Appears in the sidebar and on printed orders and receipts. JPG, PNG,
             WEBP or SVG up to 5 MB.
           </p>
@@ -297,6 +305,37 @@ export function BusinessSettingsForm({
             maxLength={1000}
             disabled={pending}
           />
+        </Field>
+        <Field
+          label="Daily kitchen capacity"
+          htmlFor="settings-capacity"
+          error={fieldErrors.dailyCapacityKg}
+          hint="Used on the kitchen board to show the load for each delivery day. Set 0 to hide the capacity meter."
+          className="sm:col-span-2"
+        >
+          <div className="flex items-center gap-2.5">
+            <Input
+              id="settings-capacity"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.5"
+              value={dailyCapacity}
+              onChange={(event) => {
+                setDailyCapacity(event.target.value);
+                setFieldErrors((current) => {
+                  const next = { ...current };
+                  delete next.dailyCapacityKg;
+                  return next;
+                });
+              }}
+              disabled={pending}
+              className="max-w-40"
+            />
+            <span className="text-[0.9rem] text-brown-700/60">
+              kg per delivery day
+            </span>
+          </div>
         </Field>
       </div>
 

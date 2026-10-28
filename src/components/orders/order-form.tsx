@@ -35,9 +35,11 @@ import { calculateOrderTotals, lineAmount } from "@/lib/calculations";
 import {
   ORDER_STATUSES,
   ORDER_STATUS_META,
+  productNameMr,
 } from "@/lib/constants";
 import { todayISO } from "@/lib/dates";
 import { saveOrderAction } from "@/lib/actions/orders";
+import { markOrderRequestConvertedAction } from "@/lib/actions/operations";
 import { type OrderNoteItem } from "@/lib/order-note";
 import {
   cn,
@@ -118,18 +120,34 @@ export function OrderForm({
   initial,
   initialCustomer,
   defaultPreparedBy = "",
+  seedItems,
+  seedNotes,
+  seedDeliveryDate,
+  seedNotice,
+  requestId,
 }: {
   products: OrderProductOption[];
   initial?: OrderFormInitial;
-  initialCustomer?: { id: string; values: CustomerDraft } | null;
+  initialCustomer?: { id: string | null; values: CustomerDraft } | null;
   defaultPreparedBy?: string;
+  seedItems?: { productId: string; quantityKg: number }[];
+  seedNotes?: string;
+  seedDeliveryDate?: string;
+  seedNotice?: { label: string; detail: string; href?: string } | null;
+  requestId?: string | null;
 }) {
   const router = useRouter();
   const isEdit = Boolean(initial);
   const [pending, startTransition] = useTransition();
 
   const [customerMode, setCustomerMode] = useState<"existing" | "new">(
-    "existing",
+    initial?.customerId
+      ? "existing"
+      : initialCustomer
+        ? initialCustomer.id
+          ? "existing"
+          : "new"
+        : "existing",
   );
   const [customerId, setCustomerId] = useState<string | null>(
     initial?.customerId ?? initialCustomer?.id ?? null,
@@ -138,28 +156,48 @@ export function OrderForm({
     initial?.customer ?? initialCustomer?.values ?? emptyCustomer,
   );
 
-  const [items, setItems] = useState<DraftItem[]>(() =>
-    (initial?.items ?? []).map((item) => ({
-      productId: item.productId,
-      productName: item.productName,
-      pricePerKg: item.pricePerKg,
-      quantity: String(roundQuantity(item.quantityKg)),
-      imageUrl:
-        products.find((product) => product.id === item.productId)?.imageUrl ??
-        null,
-      lockedPrice: true,
-    })),
-  );
+  const [items, setItems] = useState<DraftItem[]>(() => {
+    if (initial) {
+      return initial.items.map((item) => ({
+        productId: item.productId,
+        productName: item.productName,
+        pricePerKg: item.pricePerKg,
+        quantity: String(roundQuantity(item.quantityKg)),
+        imageUrl:
+          products.find((product) => product.id === item.productId)
+            ?.imageUrl ?? null,
+        lockedPrice: true,
+      }));
+    }
+
+    // Repeat orders and converted requests are seeded with today's catalogue
+    // prices: only a saved order freezes a rate.
+    const seeds: DraftItem[] = [];
+    for (const seed of seedItems ?? []) {
+      const product = products.find((candidate) => candidate.id === seed.productId);
+      if (!product || !product.active) continue;
+      if (seeds.some((item) => item.productId === product.id)) continue;
+      seeds.push({
+        productId: product.id,
+        productName: product.name,
+        pricePerKg: Number(product.pricePerKg),
+        quantity: String(roundQuantity(seed.quantityKg)),
+        imageUrl: product.imageUrl,
+        lockedPrice: false,
+      });
+    }
+    return seeds;
+  });
 
   const [orderDate, setOrderDate] = useState(initial?.orderDate ?? todayISO());
   const [deliveryDate, setDeliveryDate] = useState(
-    initial?.deliveryDate ?? todayISO(),
+    seedDeliveryDate || initial?.deliveryDate || todayISO(),
   );
   const [status, setStatus] = useState<OrderStatus>(initial?.status ?? "pending");
   const [preparedBy, setPreparedBy] = useState(
     initial?.preparedBy ?? defaultPreparedBy,
   );
-  const [notes, setNotes] = useState(initial?.notes ?? "");
+  const [notes, setNotes] = useState(initial?.notes ?? seedNotes ?? "");
 
   const [discountInput, setDiscountInput] = useState(
     initial?.discount ? String(initial.discount) : "",
@@ -496,6 +534,14 @@ export function OrderForm({
           return;
         }
 
+        if (requestId && result.orderId) {
+          // The order is the source of truth from here; a failed inbox marker
+          // must not hide a saved order.
+          await markOrderRequestConvertedAction(requestId, result.orderId).catch(
+            () => null,
+          );
+        }
+
         toast.success(
           result.message ??
             (isEdit ? "Order updated." : "Order created successfully."),
@@ -514,7 +560,7 @@ export function OrderForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="grid gap-4 pb-24 xl:grid-cols-[minmax(0,1fr)_22.5rem] xl:items-start xl:pb-0"
+      className="grid gap-4 pb-32 xl:grid-cols-[minmax(0,1fr)_22.5rem] xl:items-start xl:pb-0"
       aria-busy={pending}
       noValidate
     >
@@ -523,7 +569,7 @@ export function OrderForm({
           <div
             id="order-form-error"
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+            className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
           >
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
             <div>
@@ -539,8 +585,25 @@ export function OrderForm({
           </div>
         ) : null}
 
+        {!isEdit && seedNotice ? (
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs text-brown-700">
+            <span className="rounded-[3px] border border-gold-600/50 px-1.5 py-0.5 font-bold uppercase tracking-[0.07em] text-gold-800">
+              {seedNotice.label}
+            </span>
+            <span className="min-w-0 flex-1">{seedNotice.detail}</span>
+            {seedNotice.href ? (
+              <Link
+                href={seedNotice.href}
+                className="font-semibold text-maroon-800 underline underline-offset-4"
+              >
+                Open source
+              </Link>
+            ) : null}
+          </div>
+        ) : null}
+
         {isEdit ? (
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs text-brown-700">
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gold-500/25 bg-gold-50/60 px-4 py-3 text-xs text-brown-700">
             <Lock className="size-3.5 text-gold-700" />
             <span>
               Editing{" "}
@@ -603,7 +666,7 @@ export function OrderForm({
 
           <CardBody className="space-y-5">
             {items.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-gold-500/35 bg-cream-50/70 px-4 py-7 text-center">
+              <div className="rounded-lg border border-dashed border-gold-500/35 bg-cream-50/70 px-4 py-7 text-center">
                 <ShoppingBasket className="mx-auto size-7 text-gold-600/70" />
                 <p className="mt-2 font-display text-base font-semibold text-maroon-900">
                   No items added yet
@@ -626,7 +689,7 @@ export function OrderForm({
                     <li
                       key={item.productId}
                       className={cn(
-                        "rounded-xl border bg-white/75 p-3 transition sm:p-3.5",
+                        "rounded-lg border bg-white/75 p-3 transition sm:p-3.5",
                         quantityError
                           ? "border-red-300 bg-red-50/40"
                           : "border-cream-300/80",
@@ -653,12 +716,12 @@ export function OrderForm({
                               {item.productName}
                             </p>
                             {item.lockedPrice ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/30 bg-gold-50 px-1.5 py-0.5 text-[0.56rem] font-bold uppercase tracking-wide text-gold-800">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-gold-500/30 bg-gold-50 px-1.5 py-0.5 text-[0.72rem] font-medium text-gold-800">
                                 <Lock className="size-2.5" /> Saved rate
                               </span>
                             ) : null}
                           </div>
-                          <p className="text-[0.7rem] text-brown-700/60">
+                          <p className="text-[0.88rem] text-brown-700/60">
                             {formatPricePerKg(item.pricePerKg)}
                             {item.lockedPrice
                               ? " · price locked on this order"
@@ -712,12 +775,12 @@ export function OrderForm({
                               <Plus className="size-3.5" />
                             </button>
                           </div>
-                          <span className="w-5 text-center text-[0.65rem] font-bold uppercase text-brown-700/45">
+                          <span className="w-5 text-center text-[0.8rem] font-medium text-brown-700/45">
                             kg
                           </span>
                         </div>
                         <div className="flex min-w-[5.5rem] items-center justify-end gap-2">
-                          <p className="font-display text-base font-semibold tabular-nums text-maroon-900">
+                          <p className="font-mono text-base font-semibold tabular-nums text-maroon-900">
                             {formatINR(amount)}
                           </p>
                           <button
@@ -748,13 +811,13 @@ export function OrderForm({
               </p>
             ) : null}
 
-            <div className="rounded-xl border border-cream-200 bg-cream-100/50 p-3 sm:p-4">
+            <div className="rounded-lg border border-cream-200 bg-cream-100/50 p-3 sm:p-4">
               <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.1em] text-brown-700/65">
+                  <p className="text-[0.85rem] font-semibold text-brown-800">
                     Add a product
                   </p>
-                  <p className="mt-0.5 text-[0.68rem] text-brown-700/45">
+                  <p className="mt-0.5 text-[0.88rem] text-brown-700/45">
                     Each product can appear once. Quantities are editable in
                     decimals.
                   </p>
@@ -775,7 +838,7 @@ export function OrderForm({
                   </Link>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:grid-cols-3">
                   {availableProducts.map((product) => {
                     const added = addedProductIds.has(product.id);
                     return (
@@ -786,13 +849,13 @@ export function OrderForm({
                         disabled={added || pending}
                         aria-pressed={added}
                         className={cn(
-                          "group relative flex items-center gap-2.5 rounded-xl border p-2 text-left transition",
+                          "group relative flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors",
                           added
                             ? "cursor-default border-emerald-300/70 bg-emerald-50/60"
-                            : "border-cream-300 bg-white/85 hover:-translate-y-0.5 hover:border-gold-500/55 hover:bg-gold-50/60 hover:shadow-sm",
+                            : "border-cream-300 bg-white/85 hover:border-maroon-900/30 hover:bg-cream-50",
                         )}
                       >
-                        <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cream-200 bg-cream-100">
+                        <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md border border-maroon-900/10 bg-cream-100">
                           {product.imageUrl ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -807,10 +870,15 @@ export function OrderForm({
                           )}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[0.78rem] font-semibold leading-tight text-maroon-900">
+                          <span className="block truncate text-[0.95rem] font-medium leading-tight text-maroon-900">
                             {product.name}
                           </span>
-                          <span className="mt-0.5 block text-[0.62rem] text-brown-700/55">
+                          {productNameMr(product.name) ? (
+                            <span className="mt-0.5 block truncate text-[0.8rem] text-brown-700/60">
+                              {productNameMr(product.name)}
+                            </span>
+                          ) : null}
+                          <span className="mt-0.5 block font-mono text-[0.75rem] text-brown-700/60">
                             {formatPricePerKg(product.pricePerKg)}
                           </span>
                         </span>
@@ -947,13 +1015,17 @@ export function OrderForm({
             title="Payment"
             description="Record a discount or the amount received. The balance is calculated automatically."
             icon={<Wallet className="size-4" />}
-            action={<PaymentBadge status={totals.paymentStatus} />}
+            action={
+              totals.total > 0 ? (
+                <PaymentBadge status={totals.paymentStatus} />
+              ) : null
+            }
           />
           <CardBody className="space-y-4">
             <div
               role="group"
               aria-label="Payment collected"
-              className="grid grid-cols-3 gap-1 rounded-xl border border-cream-300 bg-cream-100/70 p-1"
+              className="grid grid-cols-3 border-b border-maroon-900/15"
             >
               {(
                 [
@@ -971,10 +1043,10 @@ export function OrderForm({
                   }}
                   aria-pressed={paymentMode === option.value}
                   className={cn(
-                    "min-h-9 rounded-lg px-2 py-1.5 text-[0.72rem] font-semibold transition sm:text-xs",
+                    "min-h-10 border-b-2 px-2 py-1.5 text-[0.85rem] font-medium transition-colors",
                     paymentMode === option.value
-                      ? "bg-white text-maroon-900 shadow-sm ring-1 ring-gold-500/25"
-                      : "text-brown-700/60 hover:text-brown-800",
+                      ? "border-maroon-800 text-maroon-900"
+                      : "border-transparent text-brown-700/60 hover:text-brown-800",
                   )}
                 >
                   {option.label}
@@ -1044,9 +1116,9 @@ export function OrderForm({
                   </div>
                 </Field>
               ) : (
-                <div className="flex items-start gap-2 rounded-xl border border-cream-200 bg-cream-50/80 px-3 py-2.5 sm:mt-[1.7rem]">
+                <div className="flex items-start gap-2 rounded-lg border border-cream-200 bg-cream-50/80 px-3 py-2.5 sm:mt-[1.7rem]">
                   <Wallet className="mt-0.5 size-3.5 shrink-0 text-gold-700" />
-                  <p className="text-[0.7rem] leading-relaxed text-brown-700/60">
+                  <p className="text-[0.88rem] leading-relaxed text-brown-700/60">
                     {paymentMode === "paid"
                       ? `${formatINR(totals.total)} will be recorded as collected.`
                       : "No payment will be recorded. The full balance stays due."}
@@ -1055,7 +1127,7 @@ export function OrderForm({
               )}
             </div>
 
-            <div className="space-y-1.5 rounded-xl border border-cream-200 bg-cream-50/70 px-3.5 py-3 text-sm xl:hidden">
+            <div className="space-y-1.5 rounded-lg border border-cream-200 bg-cream-50/70 px-3.5 py-3 text-sm xl:hidden">
               <SummaryLine label="Subtotal" value={formatINR(totals.subtotal)} />
               {totals.discount > 0 ? (
                 <SummaryLine
@@ -1082,28 +1154,30 @@ export function OrderForm({
       </fieldset>
 
       <aside className="hidden xl:sticky xl:top-6 xl:block">
-        <div className="paper-panel rounded-2xl p-5">
+        <div className="paper-panel rounded-[10px] p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-lg font-semibold text-maroon-900">
               Order summary
             </h2>
-            <PaymentBadge status={totals.paymentStatus} />
+            {totals.total > 0 ? (
+              <PaymentBadge status={totals.paymentStatus} />
+            ) : null}
           </div>
           {initial ? (
-            <p className="mt-1 text-[0.68rem] font-semibold text-brown-700/50">
+            <p className="mt-1 text-[0.88rem] font-semibold text-brown-700/50">
               {initial.orderNumber}
             </p>
           ) : (
-            <p className="mt-1 text-[0.68rem] text-brown-700/50">
+            <p className="mt-1 text-[0.88rem] text-brown-700/50">
               New order · number generated on save
             </p>
           )}
 
-          <div className="mt-4 rounded-xl border border-cream-200 bg-cream-50/80 px-3.5 py-3">
+          <div className="mt-4 rounded-lg border border-cream-200 bg-cream-50/80 px-3.5 py-3">
             <p className="truncate text-sm font-semibold text-maroon-900">
               {customer.name.trim() || "No client selected"}
             </p>
-            <p className="mt-0.5 text-[0.7rem] text-brown-700/55">
+            <p className="mt-0.5 text-[0.88rem] text-brown-700/55">
               {customer.mobile.trim() || "Add a client to continue"}
               {items.length > 0 ? ` · ${formatKg(totals.totalKg)}` : ""}
             </p>
@@ -1137,7 +1211,7 @@ export function OrderForm({
           </dl>
 
           {!fieldErrors["items"] && items.length > 0 ? (
-            <div className="mt-4 rounded-lg bg-gold-50/60 px-3 py-2 text-[0.64rem] leading-relaxed text-brown-700/60">
+            <div className="mt-4 rounded-lg bg-gold-50/60 px-3 py-2 text-[0.78rem] leading-relaxed text-brown-700/60">
               {isEdit
                 ? "Saving updates this order. Existing item rates stay as originally recorded."
                 : "The database confirms the final prices and totals when you save."}
@@ -1145,7 +1219,7 @@ export function OrderForm({
           ) : null}
 
           {formError ? (
-            <p className="mt-3 text-[0.7rem] font-medium text-red-700">
+            <p className="mt-3 text-[0.88rem] font-medium text-red-700">
               {formError}
             </p>
           ) : null}
@@ -1162,7 +1236,7 @@ export function OrderForm({
             </Button>
             <Link
               href={initial ? `/orders/${initial.id}` : "/orders"}
-              className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-semibold text-brown-700/65 transition hover:bg-cream-100 hover:text-maroon-800"
+              className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg text-xs font-semibold text-brown-700/65 transition hover:bg-cream-100 hover:text-maroon-800"
             >
               <ArrowLeft className="size-3.5" />{" "}
               {isEdit ? "Back to order" : "Cancel"}
@@ -1171,10 +1245,10 @@ export function OrderForm({
         </div>
       </aside>
 
-      <div className="fixed inset-x-0 bottom-[calc(3.65rem+env(safe-area-inset-bottom))] z-30 border-t border-gold-500/25 bg-cream-50 px-4 py-2.5 shadow-[0_-8px_30px_-18px_rgba(61,9,16,0.4)] lg:bottom-0 lg:left-[17rem] xl:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4.8rem+env(safe-area-inset-bottom))] z-30 border-t border-gold-500/25 bg-cream-50 px-4 py-2.5 shadow-[0_-8px_30px_-18px_rgba(61,9,16,0.4)] lg:bottom-0 lg:left-[17rem] xl:hidden">
         <div className="mx-auto flex max-w-3xl items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[0.6rem] font-bold uppercase tracking-[0.09em] text-brown-700/50">
+            <p className="text-[0.78rem] font-semibold text-brown-700/50">
               {items.length} {items.length === 1 ? "item" : "items"} · Total
             </p>
             <div className="flex flex-wrap items-baseline gap-x-2">
@@ -1182,11 +1256,11 @@ export function OrderForm({
                 {formatINR(totals.total)}
               </p>
               {totals.remainingAmount > 0 ? (
-                <p className="text-[0.64rem] font-medium text-red-700">
+                <p className="text-[0.78rem] font-medium text-red-700">
                   {formatINR(totals.remainingAmount)} due
                 </p>
               ) : totals.total > 0 ? (
-                <p className="text-[0.64rem] font-medium text-emerald-700">
+                <p className="text-[0.78rem] font-medium text-emerald-700">
                   Paid
                 </p>
               ) : null}

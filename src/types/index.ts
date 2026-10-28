@@ -4,8 +4,12 @@ import type {
   CustomerRow,
   CustomerStatsViewRow,
   DashboardMetricsRow,
+  FestivalCutoffRow,
+  OrderEventRow,
   OrderItemRow,
   OrderListViewRow,
+  OrderRequestItem,
+  OrderRequestRow,
   OrderRow,
   OrderStatus,
   PaymentStatus,
@@ -14,7 +18,7 @@ import type {
   ProfileRow,
 } from "./database";
 
-export type { AppRole, OrderStatus, PaymentStatus };
+export type { AppRole, OrderRequestItem, OrderStatus, PaymentStatus };
 
 export type Profile = ProfileRow;
 export type BusinessSettings = BusinessSettingsRow;
@@ -23,6 +27,9 @@ export type Customer = CustomerRow;
 export type Order = OrderRow;
 export type OrderItem = OrderItemRow;
 export type CustomerWithStats = CustomerStatsViewRow;
+export type OrderEvent = OrderEventRow;
+export type FestivalCutoff = FestivalCutoffRow;
+export type OrderRequest = OrderRequestRow;
 
 export type OrderListItem = Omit<OrderListViewRow, "items"> & {
   items: LineItemSummary[];
@@ -66,6 +73,7 @@ export type ActionState = {
   orderId?: string;
   customerId?: string;
   productId?: string;
+  requestNumber?: string;
 };
 
 export type DateRange = {

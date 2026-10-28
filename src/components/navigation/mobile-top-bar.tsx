@@ -8,7 +8,6 @@ import type { SessionUser } from "@/types";
 export function MobileTopBar({
   user,
   businessName,
-  tagline,
   logoUrl,
 }: {
   user: SessionUser;
@@ -17,12 +16,11 @@ export function MobileTopBar({
   logoUrl: string | null;
 }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-gold-500/15 bg-cream-50 px-4 py-2.5 lg:hidden">
+    <header className="sticky top-0 z-30 border-b border-maroon-900/12 bg-cream-50 px-4 py-2.5 lg:hidden">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
           <BrandLockup
             name={businessName}
-            tagline={tagline}
             logoUrl={logoUrl}
             compact
           />
@@ -33,7 +31,7 @@ export function MobileTopBar({
             className={buttonClasses({
               variant: "primary",
               size: "sm",
-              className: "min-h-9 rounded-lg px-3",
+              className: "min-h-9 px-3",
             })}
             aria-label="Create a new order"
           >
@@ -41,7 +39,7 @@ export function MobileTopBar({
           </Link>
           <Link
             href="/settings"
-            className="flex size-9 items-center justify-center rounded-full border border-gold-500/25 bg-white/80 font-display text-xs font-semibold text-maroon-800"
+            className="flex size-9 items-center justify-center rounded-full border border-maroon-900/20 bg-cream-50 font-display text-[0.92rem] font-medium text-maroon-800"
             aria-label={`Settings for ${user.profile.full_name}`}
           >
             {getInitials(user.profile.full_name)}

@@ -111,7 +111,7 @@ export function AddTeamMemberDialog() {
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+              className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
             >
               <AlertCircle className="mt-0.5 size-4 shrink-0" />
               {error}
@@ -214,7 +214,7 @@ export function AddTeamMemberDialog() {
             </Field>
           </div>
 
-          <p className="rounded-lg border border-gold-500/25 bg-gold-50/60 px-3 py-2 text-[0.68rem] leading-relaxed text-brown-700/65">
+          <p className="rounded-lg border border-gold-500/25 bg-gold-50/60 px-3 py-2 text-[0.88rem] leading-relaxed text-brown-700/65">
             Team accounts are separate from customers. They sign in at the same
             login page and only see this private workspace.
           </p>

@@ -214,15 +214,15 @@ export function ProductFormDialog({
           {error ? (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
+              className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-800"
             >
               <AlertCircle className="mt-0.5 size-4 shrink-0" />
               {error}
             </div>
           ) : null}
 
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-cream-200 bg-cream-100/50 p-3">
-            <span className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold-500/25 bg-white">
+          <div className="flex flex-wrap items-center gap-4 rounded-lg border border-cream-200 bg-cream-100/50 p-3">
+            <span className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gold-500/25 bg-white">
               {preview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -253,7 +253,7 @@ export function ProductFormDialog({
                   </button>
                 ) : null}
               </div>
-              <p className="text-[0.64rem] leading-relaxed text-brown-700/45">
+              <p className="text-[0.78rem] leading-relaxed text-brown-700/45">
                 JPG, PNG, WEBP or GIF · up to 5 MB. Photos are stored privately
                 and shown through secure links.
               </p>
@@ -351,7 +351,7 @@ export function ProductFormDialog({
             </Field>
           </div>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-cream-200 bg-white/70 px-3.5 py-3">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-cream-200 bg-white/70 px-3.5 py-3">
             <input
               type="checkbox"
               checked={active}
@@ -363,7 +363,7 @@ export function ProductFormDialog({
               <span className="block text-sm font-semibold text-maroon-900">
                 Available for new orders
               </span>
-              <span className="mt-0.5 block text-[0.68rem] leading-relaxed text-brown-700/55">
+              <span className="mt-0.5 block text-[0.88rem] leading-relaxed text-brown-700/55">
                 Inactive products stay in reports and old orders but are hidden
                 from the order picker.
               </span>

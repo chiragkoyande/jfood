@@ -57,7 +57,7 @@ export function DateRangeFilter({
 
   return (
     <div className="relative flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 hidden items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-brown-700/70 sm:flex">
+      <span className="mr-1 hidden items-center gap-1.5 text-[0.88rem] font-semibold text-brown-700/70 sm:flex">
         <CalendarDays className="size-3.5 text-gold-600" aria-hidden="true" />
         Period
       </span>
@@ -71,10 +71,10 @@ export function DateRangeFilter({
               onClick={() => setCustomOpen((value) => !value)}
               aria-expanded={customOpen}
               className={cn(
-                "min-h-8 rounded-full border px-3 py-1 text-[0.72rem] font-semibold transition",
+                "min-h-8 rounded-[3px] border px-3 py-1 text-[0.85rem] font-medium transition-colors",
                 active
-                  ? "border-maroon-800 bg-maroon-800 text-cream-50 shadow-sm"
-                  : "border-gold-500/30 bg-white/70 text-brown-700 hover:border-gold-500/60 hover:bg-gold-50",
+                  ? "border-maroon-800 bg-maroon-800 text-cream-50"
+                  : "border-maroon-900/18 bg-transparent text-brown-700 hover:border-maroon-900/35 hover:bg-cream-50",
               )}
             >
               Custom
@@ -86,10 +86,10 @@ export function DateRangeFilter({
             key={option.key}
             href={hrefFor(option.key)}
             className={cn(
-              "min-h-8 rounded-full border px-3 py-1 text-[0.72rem] font-semibold transition",
+              "min-h-8 rounded-[3px] border px-3 py-1 text-[0.85rem] font-medium transition-colors",
               active
-                ? "border-maroon-800 bg-maroon-800 text-cream-50 shadow-sm"
-                : "border-gold-500/30 bg-white/70 text-brown-700 hover:border-gold-500/60 hover:bg-gold-50",
+                ? "border-maroon-800 bg-maroon-800 text-cream-50"
+                : "border-maroon-900/18 bg-transparent text-brown-700 hover:border-maroon-900/35 hover:bg-cream-50",
             )}
             aria-current={active ? "date" : undefined}
           >
@@ -99,36 +99,36 @@ export function DateRangeFilter({
       })}
 
       {customOpen ? (
-        <div className="absolute right-0 top-full z-30 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-gold-500/30 bg-cream-50 p-4 shadow-xl">
-          <p className="mb-3 font-display text-sm font-semibold text-maroon-900">
+        <div className="absolute right-0 top-full z-30 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-maroon-900/20 bg-cream-50 p-4 shadow-[var(--shadow-float)]">
+          <p className="mb-3 font-display text-[1.1rem] font-medium text-maroon-900">
             Choose a date range
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <label className="text-[0.66rem] font-bold uppercase tracking-wide text-brown-700">
+            <label className="text-[0.8rem] font-medium text-brown-700">
               From
               <input
                 type="date"
                 value={from}
                 max={to || undefined}
                 onChange={(event) => setFrom(event.target.value)}
-                className="input-base mt-1 min-h-9 px-2 py-1 text-xs"
+                className="input-base mt-1 min-h-9 px-2 py-1 text-[0.85rem]"
               />
             </label>
-            <label className="text-[0.66rem] font-bold uppercase tracking-wide text-brown-700">
+            <label className="text-[0.8rem] font-medium text-brown-700">
               To
               <input
                 type="date"
                 value={to}
                 min={from || undefined}
                 onChange={(event) => setTo(event.target.value)}
-                className="input-base mt-1 min-h-9 px-2 py-1 text-xs"
+                className="input-base mt-1 min-h-9 px-2 py-1 text-[0.85rem]"
               />
             </label>
           </div>
           {activeKey === "custom" &&
           searchParams.get("from") &&
           searchParams.get("to") ? (
-            <p className="mt-2 flex items-center gap-1 text-[0.68rem] text-brown-700/65">
+            <p className="mt-2 flex items-center gap-1 text-[0.88rem] text-brown-700/65">
               <Check className="size-3 text-emerald-600" />
               Showing{" "}
               {formatDate(searchParams.get("from")!)} –{" "}
@@ -145,7 +145,7 @@ export function DateRangeFilter({
                 setCustomOpen(false);
                 setError(null);
               }}
-              className="rounded-lg px-3 py-1.5 text-xs font-semibold text-brown-700 hover:bg-cream-200"
+              className="rounded-md px-3 py-1.5 text-[0.85rem] font-medium text-brown-700 hover:bg-cream-200"
             >
               Cancel
             </button>

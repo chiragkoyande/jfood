@@ -41,7 +41,7 @@ export function TeamMemberRoleSelect({
 
   if (isSelf) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-brown-700/50">
+      <span className="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-brown-700/50">
         {pending ? <Loader2 className="size-3 animate-spin" /> : null}
         Your account
       </span>

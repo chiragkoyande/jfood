@@ -248,7 +248,7 @@ export function CustomerPicker({
   return (
     <div className="space-y-4">
       {hasSelection ? (
-        <div className="rounded-xl border border-gold-500/30 bg-gradient-to-br from-gold-50/80 to-white p-4">
+        <div className="rounded-lg border border-maroon-900/15 bg-cream-50 p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold-500/30 bg-white font-display text-base font-semibold text-maroon-800">
@@ -266,7 +266,7 @@ export function CustomerPicker({
                   <p className="font-display text-base font-semibold text-maroon-900">
                     {values.name}
                   </p>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-leaf-500/50 px-1.5 py-0.5 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-leaf-600">
                     <Check className="size-2.5" /> Existing client
                   </span>
                 </div>
@@ -276,7 +276,10 @@ export function CustomerPicker({
                   </span>
                   {selected ? (
                     <>
-                      <span>{selected.total_orders} orders</span>
+                      <span>
+                        {selected.total_orders}{" "}
+                        {selected.total_orders === 1 ? "order" : "orders"}
+                      </span>
                       <span>{formatKg(selected.total_kg)}</span>
                       <span>{formatINR(selected.total_spent)}</span>
                     </>
@@ -293,7 +296,7 @@ export function CustomerPicker({
                 href={`/customers/${selectedCustomerId}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-gold-500/25 bg-white/80 px-2.5 text-[0.66rem] font-semibold text-maroon-700 hover:bg-gold-50"
+                className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-gold-500/25 bg-white/80 px-2.5 text-[0.8rem] font-semibold text-maroon-700 hover:bg-gold-50"
               >
                 Profile <ArrowUpRight className="size-3" />
               </Link>
@@ -304,7 +307,7 @@ export function CustomerPicker({
                   setSelected(null);
                   setTimeout(() => searchRef.current?.focus(), 50);
                 }}
-                className="min-h-8 rounded-lg px-2.5 text-[0.66rem] font-semibold text-brown-700/70 hover:bg-cream-200"
+                className="min-h-8 rounded-lg px-2.5 text-[0.8rem] font-semibold text-brown-700/70 hover:bg-cream-200"
               >
                 Change
               </button>
@@ -312,26 +315,26 @@ export function CustomerPicker({
           </div>
 
           {values.address ? (
-            <p className="mt-3 flex items-start gap-1.5 border-t border-gold-500/15 pt-2.5 text-[0.7rem] leading-relaxed text-brown-700/65">
+            <p className="mt-3 flex items-start gap-1.5 border-t border-gold-500/15 pt-2.5 text-[0.88rem] leading-relaxed text-brown-700/65">
               <MapPin className="mt-0.5 size-3 shrink-0" />
               {values.address}
             </p>
           ) : null}
 
           {historyLoading ? (
-            <div className="mt-3 flex items-center gap-2 text-[0.68rem] text-brown-700/45">
+            <div className="mt-3 flex items-center gap-2 text-[0.88rem] text-brown-700/45">
               <Loader2 className="size-3 animate-spin" /> Loading previous orders…
             </div>
           ) : history.length > 0 ? (
             <div className="mt-3 border-t border-gold-500/15 pt-2.5">
               <div className="mb-1.5 flex items-center justify-between">
-                <p className="text-[0.62rem] font-bold uppercase tracking-[0.08em] text-brown-700/55">
+                <p className="text-[0.78rem] font-semibold text-brown-700/55">
                   Previous orders
                 </p>
                 <Link
                   href={`/customers/${selectedCustomerId}`}
                   target="_blank"
-                  className="text-[0.64rem] font-semibold text-maroon-700 hover:underline"
+                  className="text-[0.78rem] font-semibold text-maroon-700 hover:underline"
                 >
                   View all
                 </Link>
@@ -342,10 +345,10 @@ export function CustomerPicker({
                     <Link
                       href={`/orders/${order.id}`}
                       target="_blank"
-                      className="group flex items-center gap-2 rounded-lg px-1.5 py-1 text-[0.68rem] transition hover:bg-white/70"
+                      className="group flex items-center gap-2 rounded-lg px-1.5 py-1 text-[0.88rem] transition hover:bg-white/70"
                     >
                       <span className="font-semibold text-maroon-800">
-                        {order.order_number}
+                        <span className="font-mono text-[0.82rem]">{order.order_number}</span>
                       </span>
                       <span className="text-brown-700/45">
                         {formatDate(order.order_date)}
@@ -367,7 +370,7 @@ export function CustomerPicker({
               </ul>
             </div>
           ) : (
-            <p className="mt-3 border-t border-gold-500/15 pt-2.5 text-[0.68rem] text-brown-700/45">
+            <p className="mt-3 border-t border-gold-500/15 pt-2.5 text-[0.88rem] text-brown-700/45">
               No previous orders for this client.
             </p>
           )}
@@ -376,7 +379,7 @@ export function CustomerPicker({
 
       {!hasSelection ? (
         <div>
-          <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-cream-300 bg-cream-100/70 p-1">
+          <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-lg border border-cream-300 bg-cream-100/70 p-1">
             <button
               type="button"
               onClick={() => {
@@ -385,7 +388,7 @@ export function CustomerPicker({
               }}
               className={`flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
                 mode === "existing"
-                  ? "bg-white text-maroon-900 shadow-sm"
+                  ? "border border-maroon-900/15 bg-cream-50 text-maroon-900"
                   : "text-brown-700/60 hover:text-brown-800"
               }`}
               aria-pressed={mode === "existing"}
@@ -397,7 +400,7 @@ export function CustomerPicker({
               onClick={() => onChangeMode("new")}
               className={`flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
                 mode === "new"
-                  ? "bg-white text-maroon-900 shadow-sm"
+                  ? "border border-maroon-900/15 bg-cream-50 text-maroon-900"
                   : "text-brown-700/60 hover:text-brown-800"
               }`}
               aria-pressed={mode === "new"}
@@ -410,7 +413,7 @@ export function CustomerPicker({
             <div ref={wrapRef} className="relative">
               <label
                 htmlFor="client-search"
-                className="mb-1.5 block text-[0.72rem] font-bold uppercase tracking-[0.08em] text-brown-700"
+                className="mb-1.5 block text-[0.9rem] font-semibold text-brown-700"
               >
                 Search name or mobile number
               </label>
@@ -448,15 +451,15 @@ export function CustomerPicker({
               </div>
 
               {search.open ? (
-                <div className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-xl border border-gold-500/30 bg-cream-50 shadow-xl">
+                <div className="absolute left-0 right-0 top-full z-40 mt-1.5 overflow-hidden rounded-lg border border-maroon-900/20 bg-cream-50 shadow-[var(--shadow-float)]">
                   <div className="flex items-center justify-between border-b border-cream-200 bg-cream-100/70 px-3 py-2">
-                    <p className="text-[0.6rem] font-bold uppercase tracking-wider text-brown-700/55">
+                    <p className="text-[0.78rem] font-medium text-brown-700/55">
                       {query ? "Search results" : "Recent clients"}
                     </p>
                     <button
                       type="button"
                       onClick={startNew}
-                      className="inline-flex items-center gap-1 text-[0.64rem] font-semibold text-maroon-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-maroon-700 hover:underline"
                     >
                       <Plus className="size-3" /> New client
                     </button>
@@ -472,13 +475,13 @@ export function CustomerPicker({
                       <p className="mt-2 text-xs font-medium text-brown-700">
                         No client found
                       </p>
-                      <p className="mt-0.5 text-[0.66rem] text-brown-700/50">
+                      <p className="mt-0.5 text-[0.8rem] text-brown-700/50">
                         Try a mobile number, or add them as a new client.
                       </p>
                       <button
                         type="button"
                         onClick={startNew}
-                        className="mt-3 inline-flex min-h-8 items-center gap-1 rounded-lg bg-maroon-800 px-3 text-[0.68rem] font-semibold text-cream-50 hover:bg-maroon-700"
+                        className="mt-3 inline-flex min-h-8 items-center gap-1 rounded-lg bg-maroon-800 px-3 text-[0.88rem] font-semibold text-cream-50 hover:bg-maroon-700"
                       >
                         <Plus className="size-3" /> Add new client
                       </button>
@@ -508,7 +511,7 @@ export function CustomerPicker({
                               : "hover:bg-cream-100"
                           }`}
                         >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream-200 text-[0.65rem] font-bold text-maroon-800">
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-cream-200 text-[0.8rem] font-bold text-maroon-800">
                             {customer.name
                               .split(/\s+/)
                               .slice(0, 2)
@@ -519,7 +522,7 @@ export function CustomerPicker({
                             <p className="truncate text-xs font-semibold text-maroon-900">
                               {customer.name}
                             </p>
-                            <p className="flex items-center gap-1.5 text-[0.64rem] text-brown-700/55">
+                            <p className="flex items-center gap-1.5 text-[0.78rem] text-brown-700/55">
                               <Phone className="size-2.5" />
                               {displayPhone(customer.mobile)}
                               {customer.last_order_date
@@ -528,11 +531,12 @@ export function CustomerPicker({
                             </p>
                           </div>
                           <div className="shrink-0 text-right">
-                            <p className="text-[0.66rem] font-semibold tabular-nums text-brown-800">
+                            <p className="text-[0.8rem] font-semibold tabular-nums text-brown-800">
                               {formatINR(customer.total_spent)}
                             </p>
-                            <p className="text-[0.58rem] text-brown-700/40">
-                              {customer.total_orders} orders
+                            <p className="text-[0.75rem] text-brown-700/40">
+                              {customer.total_orders}{" "}
+                              {customer.total_orders === 1 ? "order" : "orders"}
                             </p>
                           </div>
                         </li>
@@ -542,7 +546,7 @@ export function CustomerPicker({
                 </div>
               ) : null}
 
-              <p className="mt-2 flex items-center gap-1.5 text-[0.66rem] text-brown-700/45">
+              <p className="mt-2 flex items-center gap-1.5 text-[0.8rem] text-brown-700/45">
                 <UserRound className="size-3" />
                 Search by name or mobile. Previous orders appear once selected.
               </p>
@@ -552,7 +556,7 @@ export function CustomerPicker({
       ) : null}
 
       {mode === "new" ? (
-        <div className="rounded-xl border border-gold-500/25 bg-cream-50/80 px-3 py-2.5 text-[0.7rem] text-brown-700/60">
+        <div className="rounded-lg border border-gold-500/25 bg-cream-50/80 px-3 py-2.5 text-[0.88rem] text-brown-700/60">
           <span className="font-semibold text-maroon-800">New client</span> — this
           name and mobile number will be saved with the order for future visits.
           <button
@@ -672,7 +676,7 @@ export function CustomerPicker({
             <div className="flex flex-wrap gap-2 sm:col-span-2">
               <a
                 href={telHref(values.mobile)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gold-500/25 bg-white/80 px-3 text-[0.68rem] font-semibold text-brown-700 hover:bg-gold-50"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-maroon-900/20 px-3 text-[0.88rem] font-medium text-brown-700 hover:border-maroon-900/35 hover:bg-cream-50"
               >
                 <Phone className="size-3" /> Call client
               </a>
@@ -680,7 +684,7 @@ export function CustomerPicker({
                 href={whatsappHref(values.whatsapp || values.mobile)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-[0.68rem] font-semibold text-emerald-800 hover:bg-emerald-100"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-maroon-900/20 px-3 text-[0.88rem] font-medium text-brown-700 hover:border-maroon-900/35 hover:bg-cream-50"
               >
                 <MessageCircle className="size-3" /> WhatsApp
               </a>
@@ -688,7 +692,7 @@ export function CustomerPicker({
           ) : null}
         </div>
       ) : (
-        <p className="rounded-xl bg-cream-100/70 px-3 py-2.5 text-[0.68rem] text-brown-700/50">
+        <p className="rounded-lg bg-cream-100/70 px-3 py-2.5 text-[0.88rem] text-brown-700/50">
           Select a client to load their saved details, or choose{" "}
           <span className="font-semibold text-brown-800">New client</span>.
         </p>

@@ -147,12 +147,12 @@ export const QuickOrderNote = memo(function QuickOrderNote({
             rows={7}
             maxLength={4000}
             spellCheck={false}
-            className="font-mono text-[0.78rem] leading-6"
+            className="font-mono text-[0.92rem] leading-6"
           />
         </Field>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[0.65rem] text-brown-700/45">
+          <p className="text-[0.8rem] text-brown-700/45">
             {pendingAnalysis
               ? "Reading the note…"
               : trimmedNote
@@ -177,12 +177,12 @@ export const QuickOrderNote = memo(function QuickOrderNote({
         {trimmedNote && deferredNote.trim() ? (
           <div
             className={cn(
-              "overflow-hidden rounded-xl border border-cream-300 bg-white/80 transition-opacity",
+              "overflow-hidden rounded-lg border border-cream-300 bg-white/80 transition-opacity",
               pendingAnalysis && "opacity-60",
             )}
           >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-cream-200 bg-cream-50/80 px-3 py-2">
-              <p className="text-[0.64rem] font-bold uppercase tracking-[0.09em] text-brown-700/60">
+              <p className="text-[0.78rem] font-semibold text-brown-700/60">
                 Note check
               </p>
               <Badge
@@ -204,7 +204,7 @@ export const QuickOrderNote = memo(function QuickOrderNote({
                   <Check className="size-3" /> Applied
                 </Badge>
               ) : null}
-              <span className="ml-auto text-[0.7rem] font-semibold tabular-nums text-brown-800">
+              <span className="ml-auto text-[0.88rem] font-semibold tabular-nums text-brown-800">
                 {formatKg(analysis.totalKg)} · {formatINR(analysis.subtotal)}
               </span>
             </div>
@@ -216,7 +216,7 @@ export const QuickOrderNote = memo(function QuickOrderNote({
             </ul>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-200 bg-cream-50/60 px-3 py-2.5">
-              <p className="max-w-[28rem] text-[0.65rem] leading-relaxed text-brown-700/55">
+              <p className="max-w-[28rem] text-[0.8rem] leading-relaxed text-brown-700/55">
                 {analysis.problems.length > 0
                   ? "Skipped lines are left out. Add those products to the catalogue or correct the note."
                   : "Matched quantities fill the Faral items below; items not in the note stay as they are. Saved rates on an edited order are kept."}
@@ -258,7 +258,7 @@ function QuickNoteResult({ line }: { line: OrderNoteLine }) {
         <p className="truncate text-xs font-semibold text-maroon-900">
           {line.productName || line.noteName || "Unnamed line"}
         </p>
-        <p className="mt-0.5 text-[0.65rem] leading-relaxed text-brown-700/60">
+        <p className="mt-0.5 text-[0.8rem] leading-relaxed text-brown-700/60">
           {line.rawQuantity ? (
             <>
               <span className="font-mono">{line.rawQuantity}</span>
@@ -274,7 +274,7 @@ function QuickNoteResult({ line }: { line: OrderNoteLine }) {
           ) : null}
         </p>
         {line.message ? (
-          <p className="mt-0.5 text-[0.65rem] leading-relaxed text-amber-800">
+          <p className="mt-0.5 text-[0.8rem] leading-relaxed text-amber-800">
             {line.message}
           </p>
         ) : null}
@@ -282,14 +282,14 @@ function QuickNoteResult({ line }: { line: OrderNoteLine }) {
 
       <div className="shrink-0 text-right">
         {matched && line.amount !== null ? (
-          <p className="font-display text-sm font-semibold tabular-nums text-maroon-900">
+          <p className="font-mono text-sm font-semibold tabular-nums text-maroon-900">
             {formatINR(line.amount)}
           </p>
         ) : line.status === "unknown-product" ||
           line.status === "inactive-product" ? (
           <Link
             href="/products"
-            className="text-[0.65rem] font-semibold text-maroon-700 underline underline-offset-2"
+            className="text-[0.8rem] font-semibold text-maroon-700 underline underline-offset-2"
           >
             Products
           </Link>
@@ -301,7 +301,7 @@ function QuickNoteResult({ line }: { line: OrderNoteLine }) {
 
 function NoteCode({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded bg-cream-100 px-1 py-0.5 font-mono text-[0.66rem] text-brown-800">
+    <code className="rounded bg-cream-100 px-1 py-0.5 font-mono text-[0.8rem] text-brown-800">
       {children}
     </code>
   );

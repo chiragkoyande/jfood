@@ -20,7 +20,7 @@ export function PrintToolbar({
         >
           <ArrowLeft className="size-3.5" /> Back
         </Link>
-        <p className="min-w-0 truncate text-[0.7rem] font-semibold text-brown-700/60">
+        <p className="min-w-0 truncate text-[0.88rem] font-semibold text-brown-700/60">
           {title}
         </p>
         <button
